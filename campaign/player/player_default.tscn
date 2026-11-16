@@ -16367,11 +16367,7 @@ _data = {
 [node name="player_campaign" type="CharacterBody3D" groups=["player"]]
 collision_layer = 38
 script = ExtResource("1_7rf31")
-air_acceleration = 2.0
-walking_speed = 0.926
-sprinting_speed = 7.75
 tilt_jump_speed = 12.0
-jump_strength = 7.5
 
 [node name="physics_collision" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
@@ -16507,8 +16503,8 @@ bones/41/scale = Vector3(1, 1, 1)
 bones/42/rotation = Quaternion(-0.294507, -0.0283098, 0.882282, 0.366117)
 bones/43/rotation = Quaternion(0.999483, -3.83341e-09, 1.19148e-07, -0.0321569)
 bones/43/scale = Vector3(1, 1, 1)
-bones/44/rotation = Quaternion(0.0132563, 2.6333e-06, -0.00255561, 0.999909)
-bones/45/rotation = Quaternion(0.14058, 1.59373e-06, 0.00109362, 0.990069)
+bones/44/rotation = Quaternion(0.0132563, 2.63333e-06, -0.00255561, 0.999909)
+bones/45/rotation = Quaternion(0.14058, 1.59376e-06, 0.00109362, 0.990069)
 bones/46/rotation = Quaternion(0.945564, 0.0220271, 0.317546, -0.0677383)
 bones/46/scale = Vector3(0.999998, 1, 0.999996)
 bones/47/rotation = Quaternion(0.013767, -0.000229706, -0.0149696, 0.999793)

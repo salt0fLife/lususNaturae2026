@@ -13,6 +13,10 @@ func _ready():
 	PlayerInformation.connect("changed_using_senses", update_from_senses)
 	update_from_senses()
 	Global.connect("update_debug_render",set_debug_render)
+	connect("body_entered", _on_collision)
+	if position.length() > 10000.0 or linear_velocity.length() > 200.0:
+		call_deferred("queue_free")
+		printerr("deleting out of bounds item " + str(data)) 
 
 func update_collision_shape() -> void:
 	var bounds:Vector3 = Items.list[data[0]][Items.INDEX_COLLISION_SHAPE]#data[Items.INDEX_COLLISION_SHAPE]
@@ -79,3 +83,9 @@ func settup_debug_render() -> void:
 		offset += 20.0
 		$selected/debug_render.add_child(l)
 		$selected/debug_render.add_child(l2)
+
+func _on_collision(_body) -> void:
+	if linear_velocity.length() < 0.8:
+		return
+	$light_collision.volume_db = remap(clamp(linear_velocity.length(),0.0,10.0),0.8,10.0,-30.0,5.0)
+	$light_collision.play()

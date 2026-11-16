@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://ct4qqanuoppge"]
+
+[ext_resource type="ArrayMesh" uid="uid://b4hwkxplhq56q" path="res://assets/meshes/debug_object.obj" id="1_4jyda"]
+[ext_resource type="Shader" path="res://assets/shaders/stylized_character_material.gdshader" id="2_0r5ao"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ak2jj"]
+render_priority = 0
+shader = ExtResource("2_0r5ao")
+shader_parameter/albedo_color = Color(0.47451, 0, 0, 1)
+shader_parameter/luminance_shadow_power = 0.5
+shader_parameter/luminance_shadow_cuttoff = 1.0
+shader_parameter/specular_power = 0.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic = 0.0
+
+[node name="DebugObject" type="MeshInstance3D"]
+mesh = ExtResource("1_4jyda")
+surface_material_override/0 = SubResource("ShaderMaterial_ak2jj")

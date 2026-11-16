@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="item_equipment" load_steps=2 format=3 uid="uid://ci6ypuiair01u"]
+
+[ext_resource type="Script" path="res://scripts/item_equipment.gd" id="1_hcgnx"]
+
+[resource]
+script = ExtResource("1_hcgnx")
+attribute_changes = {}
+internal_reference_name = "testing_cap"
+display_name = "testing cap"
+item_style = 13
+sounds = 0
+animations = 0
+model_path = "res://assets/debug/debug_object.tscn"
+has_deformations = false
+texture_path = "res://assets/textures/material/debug_grid_texture.png"
+interactions = {}
+equipment_id = 4
+collision_shape = Vector3(1, 1, 1)

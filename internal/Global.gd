@@ -4,10 +4,11 @@ extends Node
 #ie, day_timer, all monster statistics, questlines, etc...
 
 var save_filepath = "" #specifically the path to the save you are playing on
-var version = "early-dev-post_health_change"
+var version = "early-dev-modern_inventory"
 
 const portable_versions = [ #all other versions that can be upgraded
-	"early-dev-post_health_change",
+	"early-dev-modern_inventory",
+	#"early-dev-post_health_change",
 ]
 
 var settup_clouds = false #to minimize errors because its annoying
@@ -87,7 +88,8 @@ const entities: Dictionary = {
 	"forest_spider" : ["res://campaign/enemies/forest_spider.tscn"],
 	"enemy_01" : ["res://campaign/enemies/enemy_01.tscn"],
 	"castle_guard" : ["res://campaign/enemies/castle_guard.tscn"],
-	"castle_archer" : ["res://campaign/enemies/castle_archer.tscn"]
+	"castle_archer" : ["res://campaign/enemies/castle_archer.tscn"],
+	"dusk_dog" : ["res://campaign/enemies/dusk_dog.tscn"],
 }
 
 
@@ -309,7 +311,17 @@ enum damage_types{ #any kind of damage you can think of, this is the location fo
 	BLEED,
 	FIRE,
 	FROST,
+	LIGHTNING,
 	TRUE_DAMAGE, #unavoidable
+}
+
+enum status_effects{
+	BLEEDING, #blood damage over time
+	BURNING, #fire damage over time
+	POISONED, #poison damage over time
+	WEAKENED, #takes increased damage deals decreased damage
+	FREEZE, #slowed movement speed, if built up past 10.0 applies frost resets freeze and applies high instance of frost damage
+	FROZEN, #slows movment speed, keeps freeze from building up while active
 }
 
 #categories for resistances, weaknesses and such

@@ -1,0 +1,94 @@
+[gd_scene load_steps=3 format=3 uid="uid://bpwx2sjh1k4r6"]
+
+[ext_resource type="Script" path="res://scripts/generic_health_handler.gd" id="1_x6boi"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0n3xb"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+
+[node name="health_handler" type="Node3D"]
+script = ExtResource("1_x6boi")
+max_health = 52
+
+[node name="Node2D" type="Node2D" parent="."]
+visible = false
+
+[node name="Label" type="Label" parent="Node2D"]
+offset_left = -57.0
+offset_top = -23.0
+offset_right = 57.0
+text = "health handler"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Node2D"]
+offset_left = -55.0
+offset_top = 2.0
+offset_right = 213.0
+offset_bottom = 118.0
+
+[node name="Control" type="Control" parent="Node2D"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -148.0
+offset_top = 1.0
+offset_right = 148.0
+offset_bottom = 307.0
+
+[node name="Panel" type="Panel" parent="Node2D/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0n3xb")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Node2D/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -148.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="effects" type="Label" parent="Node2D/Control/VBoxContainer"]
+layout_mode = 2
+text = "effects"
+
+[node name="HSeparator2" type="HSeparator" parent="Node2D/Control/VBoxContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Node2D/Control/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Node2D/Control/VBoxContainer/VBoxContainer"]
+layout_mode = 2
+fit_content = true
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Node2D/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 148.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="resistances" type="Label" parent="Node2D/Control/VBoxContainer2"]
+layout_mode = 2
+text = "resistances"
+
+[node name="HSeparator" type="HSeparator" parent="Node2D/Control/VBoxContainer2"]
+layout_mode = 2
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Node2D/Control/VBoxContainer2"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Node2D/Control/VBoxContainer2/VBoxContainer2"]
+layout_mode = 2
+fit_content = true

@@ -95,7 +95,38 @@ const default_save_data = {
 }
 
 const default_inventory_data = {
-	"inventory" :[[],[],[],[],[],[],[],[]],
+	"inventory" :[
+		[], #hotbar_1
+		[], #hotbar_2
+		[], #hotbar_3
+		[], #hotbar_4
+		[], #hotbar_5
+		[], #backpack
+		[], #quiver
+		[], #hat
+		[], #shirt
+		[], #trousers
+		[], #boots
+		[], #cape
+		[], #crown
+		[], #necklass_1
+		[], #necklass_2
+		[], #necklass_3
+		[], #necklass_4
+		[], #ring_1
+		[], #ring_2
+		[], #ring_3
+		[], #ring_4
+		[], #ring_5
+		[], #ring_6
+		[], #ring_7
+		[], #ring_8
+		[], #hairpin
+		[], #bracelet_1
+		[], #bracelet_2
+		[], #earing_1
+		[], #earing_2
+	],
 	"held_item_index" : 0
 	}
 

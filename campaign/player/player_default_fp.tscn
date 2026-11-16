@@ -1,0 +1,472 @@
+[gd_scene load_steps=23 format=3 uid="uid://cecjuft5v2xk7"]
+
+[ext_resource type="Script" path="res://scripts/player_default_fp.gd" id="1_7ya0o"]
+[ext_resource type="PackedScene" uid="uid://c4woxbpboh1ky" path="res://campaign/player/components/senses_camera.tscn" id="2_6cl0j"]
+[ext_resource type="Script" path="res://scripts/player_default_fp_graphics.gd" id="2_jiihw"]
+[ext_resource type="PackedScene" uid="uid://dyl2fckihvk6a" path="res://campaign/player/components/interaction_sightline.tscn" id="3_ff3ok"]
+[ext_resource type="PackedScene" uid="uid://bdka3ph2llevq" path="res://assets/items/blood_weapons/blood_sword.tscn" id="5_d407d"]
+[ext_resource type="Script" path="res://scripts/weapon_handler_default_fp.gd" id="5_uuouf"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xh3tx"]
+size = Vector3(1, 0.728945, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hglv0"]
+size = Vector3(0.17, 0.17, 0.5)
+
+[sub_resource type="Animation" id="Animation_0juaf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("camera_handler/inEngineHands/right:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.206977, 1, -0.10823)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("camera_handler/inEngineHands/right:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -0.122208, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_y1l4r"]
+resource_name = "atk_swr_g_01"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("camera_handler/inEngineHands/right:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.0201709, -0.900677, -0.686752), Vector3(0.136058, -0.912274, -0.834844), Vector3(-0.616002, 1.46265, -0.622323)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("camera_handler/inEngineHands/right:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.206977, 0.996574, -0.10823), Vector3(0.206977, 0.996574, -0.10823), Vector3(0.206977, 0.996574, -0.10823)]
+}
+
+[sub_resource type="Animation" id="Animation_lmy4f"]
+resource_name = "atk_swr_g_02"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("camera_handler/inEngineHands/right:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-3.35061e-05, 0.460756, 1.35189), Vector3(0.0644581, 0.530398, 1.38395), Vector3(-0.08333, -1.24144, 1.33353)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("camera_handler/inEngineHands/right:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.206977, 0.996574, -0.10823), Vector3(0.206977, 0.996574, -0.10823), Vector3(0.206977, 0.996574, -0.10823)]
+}
+
+[sub_resource type="Animation" id="Animation_gku87"]
+resource_name = "draw_sword"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("camera_handler/inEngineHands/right:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(1.87797, -0.0575959, 0.00349066), Vector3(-0.0768282, -0.0567337, 0.00435911), Vector3(0, -0.0565661, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("camera_handler/inEngineHands/right:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.239128, 0.996574, -0.0246005), Vector3(0.239, 0.982156, 0), Vector3(0.239, 0.997, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_xcdcc"]
+resource_name = "idle_empty"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("camera_handler/inEngineHands/right:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.206977, 1, -0.10823), Vector3(0.206977, 0.99429, -0.10823), Vector3(0.206977, 1, -0.10823)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("camera_handler/inEngineHands/right:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.7, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, -0.122208, 0), Vector3(0.020171, -0.122208, 0), Vector3(-0.0114145, -0.122208, 0), Vector3(0, -0.122208, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_gdd3w"]
+resource_name = "idle_sword"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("camera_handler/inEngineHands/right:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.182859, -0.258382, 0.0512084), Vector3(-0.175875, -0.273896, 0.0778069), Vector3(-0.182859, -0.258382, 0.0512084)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("camera_handler/inEngineHands/right:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.206977, 0.995432, -0.10823), Vector3(0.206977, 0.987482, -0.10823), Vector3(0.206977, 0.995432, -0.10823)]
+}
+
+[sub_resource type="Animation" id="Animation_waajf"]
+resource_name = "jog_sword"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("camera_handler/inEngineHands/right:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.5, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.235411, 0.904192, 0.0186391), Vector3(0.20919, 0.926152, 0.00901642), Vector3(0.190173, 0.901067, 0.0105795), Vector3(0.218312, 0.928695, 0.0102431), Vector3(0.235411, 0.904192, 0.0186391)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("camera_handler/inEngineHands/right:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.5, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.201743, -0.190223, 0), Vector3(-0.201743, -0.190223, 0.0134739), Vector3(-0.201743, -0.190223, 0), Vector3(-0.201743, -0.190223, -0.0370184), Vector3(-0.201743, -0.190223, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_hnxij"]
+resource_name = "sprint_sword"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("camera_handler/inEngineHands/right:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.3, 0.5, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.423748, -0.812573, 0.649018), Vector3(-0.403596, -0.820882, 0.669688), Vector3(-0.423748, -0.812573, 0.649018), Vector3(-0.442355, -0.804359, 0.629445), Vector3(-0.423748, -0.812573, 0.649018)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("camera_handler/inEngineHands/right:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.3, 0.5, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.206977, 1, -0.10823), Vector3(0.183426, 1.00819, -0.10823), Vector3(0.171651, 1, -0.10823), Vector3(0.195202, 1.00821, -0.10823), Vector3(0.206977, 1, -0.10823)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_281so"]
+_data = {
+"RESET": SubResource("Animation_0juaf"),
+"atk_swr_g_01": SubResource("Animation_y1l4r"),
+"atk_swr_g_02": SubResource("Animation_lmy4f"),
+"draw_sword": SubResource("Animation_gku87"),
+"idle_empty": SubResource("Animation_xcdcc"),
+"idle_sword": SubResource("Animation_gdd3w"),
+"jog_sword": SubResource("Animation_waajf"),
+"sprint_sword": SubResource("Animation_hnxij")
+}
+
+[sub_resource type="Animation" id="Animation_fanmt"]
+resource_name = "RESET"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("camera_handler/weapon_handler/attack_area/CollisionShape3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 1.39946, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("camera_handler/weapon_handler/attack_area/CollisionShape3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("camera_handler/weapon_handler/attack_area/CollisionShape3D:shape:size")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1, 0.728945, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_i243y"]
+resource_name = "atk_swr_g_01"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("camera_handler/weapon_handler/attack_area/CollisionShape3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 1.11879, -0.991479)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("camera_handler/weapon_handler/attack_area/CollisionShape3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("camera_handler/weapon_handler/attack_area/CollisionShape3D:shape:size")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1, 0.728945, 1.78369)]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("camera_handler/weapon_handler")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.3),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"damage_sword"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_but22"]
+resource_name = "atk_swr_g_02"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("camera_handler/weapon_handler/attack_area/CollisionShape3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 1.11879, -0.991479)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("camera_handler/weapon_handler/attack_area/CollisionShape3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("camera_handler/weapon_handler/attack_area/CollisionShape3D:shape:size")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1, 0.728945, 1.78369)]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("camera_handler/weapon_handler")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.3),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"damage_sword"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_53sj3"]
+_data = {
+"RESET": SubResource("Animation_fanmt"),
+"atk_swr_g_01": SubResource("Animation_i243y"),
+"atk_swr_g_02": SubResource("Animation_but22")
+}
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_87wy1"]
+radius = 0.371076
+height = 1.5
+
+[node name="player_default_fp" type="CharacterBody3D" groups=["player"]]
+collision_layer = 38
+script = ExtResource("1_7ya0o")
+
+[node name="graphics" type="Node3D" parent="."]
+script = ExtResource("2_jiihw")
+camera_return_strength = 1000.0
+camera_return_damp = 25.0
+
+[node name="camera_handler" type="Node3D" parent="graphics"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.33, 0)
+
+[node name="senses_camera" parent="graphics/camera_handler" instance=ExtResource("2_6cl0j")]
+
+[node name="interaction_sightline" parent="graphics/camera_handler" instance=ExtResource("3_ff3ok")]
+
+[node name="weapon_handler" type="Node3D" parent="graphics/camera_handler"]
+script = ExtResource("5_uuouf")
+
+[node name="attack_area" type="Area3D" parent="graphics/camera_handler/weapon_handler"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.33, 0)
+collision_layer = 0
+collision_mask = 32
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="graphics/camera_handler/weapon_handler/attack_area"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.39946, 0)
+shape = SubResource("BoxShape3D_xh3tx")
+
+[node name="Camera3D" type="Camera3D" parent="graphics/camera_handler"]
+
+[node name="inEngineHands" type="Node3D" parent="graphics/camera_handler"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.33, 0)
+
+[node name="right" type="Node3D" parent="graphics/camera_handler/inEngineHands"]
+transform = Transform3D(0.992542, 0, -0.121904, 0, 1, 0, 0.121904, 0, 0.992542, 0.206977, 1, -0.10823)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="graphics/camera_handler/inEngineHands/right"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.25)
+mesh = SubResource("BoxMesh_hglv0")
+skeleton = NodePath("../..")
+
+[node name="item_handler" type="Node3D" parent="graphics/camera_handler/inEngineHands/right"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+
+[node name="blood_sword" parent="graphics/camera_handler/inEngineHands/right/item_handler" instance=ExtResource("5_d407d")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="graphics"]
+libraries = {
+"": SubResource("AnimationLibrary_281so")
+}
+
+[node name="action_player" type="AnimationPlayer" parent="graphics"]
+libraries = {
+"": SubResource("AnimationLibrary_53sj3")
+}
+
+[node name="physics_collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("CapsuleShape3D_87wy1")
+
+[node name="stepDownCheckRaycast" type="RayCast3D" parent="."]
+
+[node name="stairsAheadRaycast" type="RayCast3D" parent="."]

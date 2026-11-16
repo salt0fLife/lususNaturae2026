@@ -25,13 +25,67 @@ const player_scenes = {
 	-1 : ["res://campaign/player/player_combat_test.tscn"],
 	-2 : ["res://campaign/player/emerge_from_ground_player.tscn"],
 	404 : ["res://campaign/player/freecam.tscn"],
+	03 : ["res://campaign/player/player_default_fp.tscn"]
 }
 
-var upgrades = [
-	
-	
-]
+signal updated_attributes
+var upgrades:Dictionary = {} #adds numbers to attributes or overrides booleans
 
+var attributes:Dictionary = {
+	"max_health" : 20, #max_food is the same as max_health, max health should not ever go down
+	"max_buffer_health" : 0, #the kind of max health armor can change, is different color and cannot be used to store food
+	"max_blood" : 40,
+	
+	#movement
+	"ground_acceleration" : 10.0,
+	"air_acceleration" : 2.0,
+	"ground_friction" : 4.0,
+	"crouching_speed" : 0.8,
+	"walking_speed" : 0.926,
+	"jogging_speed" : 3.0,
+	"sprinting_speed" : 7.75,
+	"dashing_speed" : 9.5,
+	"jump_strength" : 7.5,
+	"max_friction_decceleration" : 20.0,
+	"max_dash" : 3.0,
+	
+	#combat
+	"blood_return_multiplier" : 0.1,
+	"strength" : 1.0,
+	"finesse" : 1.0,
+	"arcane_affinity" : 1.0,
+	"divine_affinity" : 0.0,
+	"chaos_affinity" : 1.0,
+	
+	#resistences
+	"slice_resistance" : 0.0,
+	"puncture_resistance" : 0.0,
+	"bludgeon_resistance" : 0.0,
+	"holy_resistance" : -0.1,
+	"rot_resistance" : 0.0,
+	"poison_resistance" : 0.2,
+	"magic_resistance" : 0.0,
+	"bleed_resistance" : 0.0,
+	"fire_resistance" : -0.1,
+	"frost_resistance" : 0.2,
+	"lightning_resistance" : 0.0,
+	#TRUE_DAMAGE, #unavoidable
+}
+
+var resistace_keys:Array = [ #NOTE be sure to update this with damage_types
+	"slice_resistance",
+	"puncture_resistance",
+	"bludgeon_resistance",
+	"holy_resistance",
+	"rot_resistance",
+	"poison_resistance",
+	"magic_resistance",
+	"bleed_resistance",
+	"fire_resistance",
+	"frost_resistance",
+	"lightning_resistance",
+	"TRUE_DAMAGE_RESISTANCE",
+]
 
 #gameplay
 var health: int = 25
@@ -119,14 +173,36 @@ signal update_inventory
 signal update_held_item
 const equipment_slot_count = 2 #number of slots at end that are for equipment instead of real item slot
 var inventory: Array = [
-	[],
-	[],
-	[],
-	[],
-	[],
-	[],
+	[], #hotbar_1
+	[], #hotbar_2
+	[], #hotbar_3
+	[], #hotbar_4
+	[], #hotbar_5
 	[], #backpack
 	[], #quiver
+	[], #hat
+	[], #shirt
+	[], #trousers
+	[], #boots
+	[], #cape
+	[], #crown
+	[], #necklass_1
+	[], #necklass_2
+	[], #necklass_3
+	[], #necklass_4
+	[], #ring_1
+	[], #ring_2
+	[], #ring_3
+	[], #ring_4
+	[], #ring_5
+	[], #ring_6
+	[], #ring_7
+	[], #ring_8
+	[], #hairpin
+	[], #bracelet_1
+	[], #bracelet_2
+	[], #earing_1
+	[], #earing_2
 ]
 
 var defaulted_inventory: Array = [ #the items empty slots default too
@@ -138,6 +214,10 @@ var defaulted_inventory: Array = [ #the items empty slots default too
 	[],
 	[], #backpack
 	[], #quiver
+	[], #hat
+	[], #shirt
+	[], #trousers
+	[], #boots
 ]
 
 func load_inventory(new_inventory : Array) -> void: #so i can do stuffs :D

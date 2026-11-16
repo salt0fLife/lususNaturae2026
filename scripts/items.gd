@@ -100,6 +100,7 @@ enum type { #types
 	ARROW,
 	BAG,
 	USELESS,
+	EQUIPMENT,
 }
 
 enum sound { #sounds
@@ -225,5 +226,16 @@ enum equipment_id { #for items with slots they can or cannot be put in
 	NORMAL,
 	BACKPACK,
 	QUIVER,
-	ARROW
+	ARROW,
+	HAT,
+	SHIRT,
+	TROUSERS,
+	BOOTS,
+	CAPE,
+	CROWN,
+	NECKLASS,
+	RING,
+	EARING,
+	HAIRPIN,
+	BRACELET,
 }

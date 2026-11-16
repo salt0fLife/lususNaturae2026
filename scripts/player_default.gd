@@ -17,17 +17,17 @@ extends CharacterBody3D
 
 #movement
 @export var ground_acceleration:float = 10.0
-@export var air_acceleration:float = 1.0
-@export var air_acceleration_tilt_jump:float = 5.0
+@export var air_acceleration:float = 2.0
+@export var air_acceleration_tilt_jump:float = 2.0
 @export var ground_friction:float = 4.0
 
 @export var crouching_speed:float = 1.0
-@export var walking_speed:float = 1.125
+@export var walking_speed:float = 0.926
 @export var jogging_speed:float = 3.0
-@export var sprinting_speed:float = 9.5
+@export var sprinting_speed:float = 7.75
 @export var dashing_speed:float = 9.5
 @export var tilt_jump_speed:float = 9.5
-@export var jump_strength:float = 5.0
+@export var jump_strength:float = 7.5
 @export var max_friction_decceleration = 20.0
 
 var sprinting:bool = false
@@ -55,11 +55,15 @@ func _ready():
 	PlayerInformation.connect("used_held_item",use_held_item)
 	PlayerInformation.connect("released_held_item",release_held_item)
 	interaction_sightline.connect("interacted",_on_successful_interaction)
-	
+	PlayerInformation.connect("updated_attributes",_on_attributes_updated)
 	
 	#to update it
 	PlayerInformation.set_blood(PlayerInformation.blood)
 	PlayerInformation.set_health(PlayerInformation.health)
+
+func _on_attributes_updated() -> void:
+	
+	pass
 
 func update_held_item_graphics() -> void:
 	for old in held_item_handler.get_children(false):
@@ -594,7 +598,7 @@ func take_damage(amount : int,type : int)  -> int:
 	if dashing: #invulnerable during dash
 		return 0
 	#Global.indicate_damage(amount,type,global_position)
-	var dealt = amount #calc resists and such here
+	var dealt = get_real_damage(amount,type) #calc resists and such here
 	var blood = PlayerInformation.blood
 	if blood - dealt > 0:
 		PlayerInformation.set_blood(PlayerInformation.blood - amount)
@@ -615,6 +619,17 @@ func take_damage(amount : int,type : int)  -> int:
 		PlayerInformation.set_health(0)
 		PlayerInformation.die()
 	return 0
+
+var resistances = {
+	
+}
+
+func get_real_damage(amount:int,type:int) -> int:
+	var val = float(amount)
+	if resistances.has(type):
+		val -= val*resistances[type]
+		print("resistances found, " + str(amount) + " dealt, " +str(int(val)) + " recieved")
+	return int(val)
 
 var blood_heal_multiplier:float = 0.25
 func _on_deal_damage(amount: int, type:int) -> void:

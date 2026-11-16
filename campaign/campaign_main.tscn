@@ -1,24 +1,21 @@
-[gd_scene load_steps=76 format=3 uid="uid://xwre6k638wd1"]
+[gd_scene load_steps=73 format=3 uid="uid://xwre6k638wd1"]
 
 [ext_resource type="Script" path="res://scripts/campaign_main.gd" id="1_3biet"]
-[ext_resource type="PackedScene" uid="uid://o5esi8ctymbf" path="res://menus/inventory_menu.tscn" id="2_np8a5"]
 [ext_resource type="PackedScene" uid="uid://ber4ufrl6tgeo" path="res://menus/action_menu.tscn" id="3_km1sh"]
 [ext_resource type="PackedScene" uid="uid://1qwxgkemcxnw" path="res://menus/tooltip_handler.tscn" id="3_xj3p0"]
 [ext_resource type="PackedScene" uid="uid://dacmm1ix3biud" path="res://menus/dialogue_popup_handler.tscn" id="4_5wa0d"]
-[ext_resource type="Script" path="res://scripts/inventory_relations_handler.gd" id="4_6j0cq"]
 [ext_resource type="FontFile" uid="uid://32bvr4xx48cy" path="res://assets/fonts/BKANT.TTF" id="4_gfcst"]
 [ext_resource type="PackedScene" uid="uid://duo1ceml246p7" path="res://menus/player_info_displayer.tscn" id="4_yal5i"]
 [ext_resource type="Script" path="res://scripts/loading_screen.gd" id="5_02oip"]
-[ext_resource type="PackedScene" uid="uid://bdmt3runy3j7k" path="res://menus/radial_menu.tscn" id="6_705ms"]
 [ext_resource type="Script" path="res://scripts/post_effects.gd" id="6_mgka1"]
-[ext_resource type="Script" path="res://scripts/equipped_items_menu.gd" id="7_8qyyk"]
-[ext_resource type="Texture2D" uid="uid://b816umjj6lem7" path="res://assets/textures/material/DebuggTexture.png" id="7_os0l1"]
+[ext_resource type="Script" path="res://scripts/campaign_inventory_manager.gd" id="7_nuq24"]
 [ext_resource type="Script" path="res://scripts/crosshair_handler.gd" id="8_a0xeb"]
 [ext_resource type="Texture2D" uid="uid://c48h6pn55udps" path="res://assets/textures/gui/gameplay_always/cursor_default.png" id="8_rfy7i"]
-[ext_resource type="PackedScene" uid="uid://cqbxtb2hqtxng" path="res://menus/item_card.tscn" id="10_crpmm"]
+[ext_resource type="Shader" path="res://assets/shaders/character_preview.gdshader" id="9_pfpof"]
+[ext_resource type="Texture2D" uid="uid://we5dgpe2hknb" path="res://assets/textures/gui/menus/11162026.png" id="9_r5dac"]
+[ext_resource type="Texture2D" uid="uid://b816umjj6lem7" path="res://assets/textures/material/DebuggTexture.png" id="10_hqa0k"]
 [ext_resource type="Shader" path="res://assets/shaders/postEffects.gdshader" id="10_muloe"]
 [ext_resource type="Script" path="res://scripts/postEffects.gd" id="11_06tnx"]
-[ext_resource type="Shader" path="res://assets/shaders/canvas_blur.gdshader" id="13_1kv6v"]
 [ext_resource type="Theme" uid="uid://calyvxvtcobp0" path="res://menus/menus_theme.tres" id="13_28qhh"]
 [ext_resource type="Texture2D" uid="uid://etihtd6qpu8i" path="res://assets/textures/movies/mal0/frame0000.png" id="15_q46np"]
 [ext_resource type="Texture2D" uid="uid://d2g4xrpnlpxnr" path="res://assets/textures/movies/mal0/frame0002.png" id="16_54ebc"]
@@ -47,6 +44,16 @@
 
 [sub_resource type="Theme" id="Theme_0fhwx"]
 Label/fonts/font = ExtResource("4_gfcst")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_85q0k"]
+shader = ExtResource("9_pfpof")
+shader_parameter/fade_color = Color(0.294118, 0.498039, 0.513726, 0)
+shader_parameter/fade_offset = -0.41
+shader_parameter/fade_strength = 1.93
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_o87tf"]
+radius = 0.349
+height = 1.5
 
 [sub_resource type="Shader" id="Shader_3005b"]
 code = "// NOTE: Shader automatically converted from Godot Engine 4.2.1.stable's CanvasItemMaterial.
@@ -97,13 +104,6 @@ shader_parameter/contrast = 0.2
 shader_parameter/underwater = 0.0
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_pdc2j"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_gbsq5"]
-shader = ExtResource("13_1kv6v")
-shader_parameter/amount = 1.0
-shader_parameter/modulation = Color(1, 1, 1, 1)
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_bts20"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_mhm5d"]
 frequency = 0.2226
@@ -455,6 +455,595 @@ text = "version "
 
 [node name="player_info_displayer" parent="." instance=ExtResource("4_yal5i")]
 process_mode = 1
+scale = Vector2(0.75, 0.75)
+
+[node name="inventory_manager" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("13_28qhh")
+script = ExtResource("7_nuq24")
+
+[node name="inventory" type="Control" parent="inventory_manager"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 47.0
+offset_top = 43.0
+offset_right = -40.0
+offset_bottom = -129.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="inventory_manager/inventory"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="equipment" type="Control" parent="inventory_manager/inventory"]
+layout_mode = 1
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_right = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="inventory_manager/inventory/equipment"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="inventory_manager/inventory/equipment"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("9_r5dac")
+expand_mode = 1
+
+[node name="hat" type="TextureButton" parent="inventory_manager/inventory/equipment"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.421675
+anchor_top = 0.179592
+anchor_right = 0.55765
+anchor_bottom = 0.315223
+offset_left = 0.259995
+offset_top = 0.215988
+offset_right = 0.0829773
+offset_bottom = 0.0399933
+texture_normal = ExtResource("10_hqa0k")
+stretch_mode = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="shirt" type="TextureButton" parent="inventory_manager/inventory/equipment"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.421675
+anchor_top = 0.31972
+anchor_right = 0.55765
+anchor_bottom = 0.45535
+offset_left = 0.259995
+offset_top = 0.215988
+offset_right = 0.0829773
+offset_bottom = 0.0399933
+texture_normal = ExtResource("10_hqa0k")
+stretch_mode = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="trousers" type="TextureButton" parent="inventory_manager/inventory/equipment"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.421675
+anchor_top = 0.477363
+anchor_right = 0.55765
+anchor_bottom = 0.612994
+offset_left = 0.259995
+offset_top = 0.215988
+offset_right = 0.0829773
+offset_bottom = 0.0399933
+texture_normal = ExtResource("10_hqa0k")
+stretch_mode = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="boots" type="TextureButton" parent="inventory_manager/inventory/equipment"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.421675
+anchor_top = 0.631822
+anchor_right = 0.55765
+anchor_bottom = 0.767452
+offset_left = 0.259995
+offset_top = 0.215988
+offset_right = 0.0829773
+offset_bottom = 0.0399933
+texture_normal = ExtResource("10_hqa0k")
+stretch_mode = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="cape" type="TextureButton" parent="inventory_manager/inventory/equipment"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.130218
+anchor_top = 0.744879
+anchor_right = 0.266193
+anchor_bottom = 0.88051
+offset_left = 0.259995
+offset_top = 0.215988
+offset_right = 0.0829773
+offset_bottom = 0.0399933
+texture_normal = ExtResource("10_hqa0k")
+stretch_mode = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="crown" type="TextureButton" parent="inventory_manager/inventory/equipment"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0447906
+anchor_top = 0.109529
+anchor_right = 0.180766
+anchor_bottom = 0.245159
+offset_left = 0.259995
+offset_top = 0.215988
+offset_right = 0.0829773
+offset_bottom = 0.0399933
+texture_normal = ExtResource("10_hqa0k")
+stretch_mode = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="necklass_1" type="TextureButton" parent="inventory_manager/inventory/equipment"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0447906
+anchor_top = 0.418446
+anchor_right = 0.180766
+anchor_bottom = 0.554076
+offset_left = 0.259995
+offset_top = 0.215988
+offset_right = 0.0829773
+offset_bottom = 0.0399933
+texture_normal = ExtResource("10_hqa0k")
+stretch_mode = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="necklass_2" type="TextureButton" parent="inventory_manager/inventory/equipment"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.205595
+anchor_top = 0.418446
+anchor_right = 0.34157
+anchor_bottom = 0.554077
+offset_left = 0.259995
+offset_top = 0.215988
+offset_right = 0.0829773
+offset_bottom = 0.0399933
+texture_normal = ExtResource("10_hqa0k")
+stretch_mode = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="necklass_3" type="TextureButton" parent="inventory_manager/inventory/equipment"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0447906
+anchor_top = 0.579274
+anchor_right = 0.180766
+anchor_bottom = 0.714905
+offset_left = 0.259995
+offset_top = 0.215988
+offset_right = 0.0829773
+offset_bottom = 0.0399933
+texture_normal = ExtResource("10_hqa0k")
+stretch_mode = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="necklass_4" type="TextureButton" parent="inventory_manager/inventory/equipment"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.20727
+anchor_top = 0.580866
+anchor_right = 0.343245
+anchor_bottom = 0.716497
+offset_left = 0.259995
+offset_top = 0.215988
+offset_right = 0.0829773
+offset_bottom = 0.0399933
+texture_normal = ExtResource("10_hqa0k")
+stretch_mode = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="ring_1" type="TextureButton" parent="inventory_manager/inventory/equipment"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.652831
+anchor_top = 0.107936
+anchor_right = 0.788806
+anchor_bottom = 0.243567
+offset_left = 0.259995
+offset_top = 0.215988
+offset_right = 0.0829773
+offset_bottom = 0.0399933
+texture_normal = ExtResource("10_hqa0k")
+stretch_mode = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="ring_2" type="TextureButton" parent="inventory_manager/inventory/equipment"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.656181
+anchor_top = 0.260803
+anchor_right = 0.792156
+anchor_bottom = 0.396433
+offset_left = 0.259995
+offset_top = 0.215988
+offset_right = 0.0829773
+offset_bottom = 0.0399933
+texture_normal = ExtResource("10_hqa0k")
+stretch_mode = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="ring_3" type="TextureButton" parent="inventory_manager/inventory/equipment"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.654506
+anchor_top = 0.410484
+anchor_right = 0.790481
+anchor_bottom = 0.546115
+offset_left = 0.259995
+offset_top = 0.215988
+offset_right = 0.0829773
+offset_bottom = 0.0399933
+texture_normal = ExtResource("10_hqa0k")
+stretch_mode = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="ring_4" type="TextureButton" parent="inventory_manager/inventory/equipment"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.654506
+anchor_top = 0.577682
+anchor_right = 0.790481
+anchor_bottom = 0.713312
+offset_left = 0.259995
+offset_top = 0.215988
+offset_right = 0.0829773
+offset_bottom = 0.0399933
+texture_normal = ExtResource("10_hqa0k")
+stretch_mode = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="ring_5" type="TextureButton" parent="inventory_manager/inventory/equipment"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.81866
+anchor_top = 0.579274
+anchor_right = 0.954635
+anchor_bottom = 0.714905
+offset_left = 0.259995
+offset_top = 0.215988
+offset_right = 0.0829773
+offset_bottom = 0.0399933
+texture_normal = ExtResource("10_hqa0k")
+stretch_mode = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="ring_6" type="TextureButton" parent="inventory_manager/inventory/equipment"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.816985
+anchor_top = 0.408892
+anchor_right = 0.95296
+anchor_bottom = 0.544522
+offset_left = 0.259995
+offset_top = 0.215988
+offset_right = 0.0829773
+offset_bottom = 0.0399933
+texture_normal = ExtResource("10_hqa0k")
+stretch_mode = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="ring_7" type="TextureButton" parent="inventory_manager/inventory/equipment"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.816985
+anchor_top = 0.257618
+anchor_right = 0.95296
+anchor_bottom = 0.393249
+offset_left = 0.259995
+offset_top = 0.215988
+offset_right = 0.0829773
+offset_bottom = 0.0399933
+texture_normal = ExtResource("10_hqa0k")
+stretch_mode = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="ring_8" type="TextureButton" parent="inventory_manager/inventory/equipment"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.81866
+anchor_top = 0.106344
+anchor_right = 0.954635
+anchor_bottom = 0.241975
+offset_left = 0.259995
+offset_top = 0.215988
+offset_right = 0.0829773
+offset_bottom = 0.0399933
+texture_normal = ExtResource("10_hqa0k")
+stretch_mode = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="hairpin" type="TextureButton" parent="inventory_manager/inventory/equipment"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.205595
+anchor_top = 0.109529
+anchor_right = 0.34157
+anchor_bottom = 0.245159
+offset_left = 0.259995
+offset_top = 0.215988
+offset_right = 0.0829773
+offset_bottom = 0.0399933
+texture_normal = ExtResource("10_hqa0k")
+stretch_mode = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="bracelet_1" type="TextureButton" parent="inventory_manager/inventory/equipment"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.654506
+anchor_top = 0.73851
+anchor_right = 0.790481
+anchor_bottom = 0.87414
+offset_left = 0.259995
+offset_top = 0.215988
+offset_right = 0.0829773
+offset_bottom = 0.0399933
+texture_normal = ExtResource("10_hqa0k")
+stretch_mode = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="bracelet_2" type="TextureButton" parent="inventory_manager/inventory/equipment"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.81866
+anchor_top = 0.740102
+anchor_right = 0.954635
+anchor_bottom = 0.875733
+offset_left = 0.259995
+offset_top = 0.215988
+offset_right = 0.0829773
+offset_bottom = 0.0399933
+texture_normal = ExtResource("10_hqa0k")
+stretch_mode = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="earing_1" type="TextureButton" parent="inventory_manager/inventory/equipment"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0447906
+anchor_top = 0.263987
+anchor_right = 0.180766
+anchor_bottom = 0.399618
+offset_left = 0.259995
+offset_top = 0.215988
+offset_right = 0.0829773
+offset_bottom = 0.0399933
+texture_normal = ExtResource("10_hqa0k")
+stretch_mode = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="earing_2" type="TextureButton" parent="inventory_manager/inventory/equipment"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.20727
+anchor_top = 0.263987
+anchor_right = 0.343245
+anchor_bottom = 0.399618
+offset_left = 0.259995
+offset_top = 0.215988
+offset_right = 0.0829773
+offset_bottom = 0.0399933
+texture_normal = ExtResource("10_hqa0k")
+stretch_mode = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="preview" type="Control" parent="inventory_manager/inventory"]
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.765
+anchor_bottom = 0.618
+offset_left = 0.5
+offset_right = 0.354919
+offset_bottom = -0.106018
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="inventory_manager/inventory/preview"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.894118, 0.580392, 0.647059, 1)
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="inventory_manager/inventory/preview"]
+material = SubResource("ShaderMaterial_85q0k")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="inventory_manager/inventory/preview/SubViewportContainer"]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(315, 387)
+render_target_update_mode = 0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="inventory_manager/inventory/preview/SubViewportContainer/SubViewport"]
+transform = Transform3D(0.866025, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866025, -0.326494, 0, 0.294768)
+
+[node name="Camera3D" type="Camera3D" parent="inventory_manager/inventory/preview/SubViewportContainer/SubViewport"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.876676, 4.47659)
+fov = 20.0
+
+[node name="character" type="Node3D" parent="inventory_manager/inventory/preview/SubViewportContainer/SubViewport"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="inventory_manager/inventory/preview/SubViewportContainer/SubViewport/character"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.79995, 0)
+mesh = SubResource("CapsuleMesh_o87tf")
+
+[node name="stats" type="Control" parent="inventory_manager/inventory"]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.618
+anchor_right = 0.765
+anchor_bottom = 1.0
+offset_left = 0.5
+offset_top = -0.106018
+offset_right = 0.354919
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="inventory_manager/inventory/stats"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.454902, 0.733333, 0.796078, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="inventory_manager/inventory/stats"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="inventory_manager/inventory/stats/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "statistics"
+
+[node name="label_container" type="VBoxContainer" parent="inventory_manager/inventory/stats/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="inventory_manager/inventory/stats/VBoxContainer/label_container"]
+layout_mode = 2
+text = "stats info : 99.9 : average"
+
+[node name="storage" type="Control" parent="inventory_manager/inventory"]
+layout_mode = 1
+anchor_left = 0.765
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.354919
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="inventory_manager/inventory/storage"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.905882, 0.596078, 0.470588, 1)
+
+[node name="selected_item" type="Node2D" parent="inventory_manager/inventory"]
+
+[node name="Label" type="Label" parent="inventory_manager/inventory/selected_item"]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "selected_item"
+
+[node name="hotbar" type="Control" parent="inventory_manager"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 80.0
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Control" type="Control" parent="inventory_manager/hotbar"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="inventory_manager/hotbar/Control"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -88.0
+offset_top = -40.0
+offset_right = 88.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 0
+
+[node name="TextureButton" type="TextureButton" parent="inventory_manager/hotbar/Control/HBoxContainer"]
+layout_mode = 2
+texture_normal = ExtResource("10_hqa0k")
+
+[node name="TextureButton2" type="TextureButton" parent="inventory_manager/hotbar/Control/HBoxContainer"]
+layout_mode = 2
+texture_normal = ExtResource("10_hqa0k")
+
+[node name="TextureButton3" type="TextureButton" parent="inventory_manager/hotbar/Control/HBoxContainer"]
+layout_mode = 2
+texture_normal = ExtResource("10_hqa0k")
+
+[node name="TextureButton4" type="TextureButton" parent="inventory_manager/hotbar/Control/HBoxContainer"]
+layout_mode = 2
+texture_normal = ExtResource("10_hqa0k")
+
+[node name="TextureButton5" type="TextureButton" parent="inventory_manager/hotbar/Control/HBoxContainer"]
+layout_mode = 2
+texture_normal = ExtResource("10_hqa0k")
+
+[node name="hotbar_selection_indicator" type="ColorRect" parent="inventory_manager/hotbar/Control"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -88.0
+offset_top = -40.0
+offset_right = -76.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 0
 
 [node name="crosshair_handler" type="Control" parent="."]
 layout_mode = 3
@@ -480,6 +1069,7 @@ offset_bottom = 40.0
 texture = ExtResource("8_rfy7i")
 
 [node name="post_effects" type="TextureRect" parent="."]
+visible = false
 material = SubResource("ShaderMaterial_27pd0")
 anchors_preset = 15
 anchor_right = 1.0
@@ -491,141 +1081,6 @@ texture = SubResource("PlaceholderTexture2D_pdc2j")
 script = ExtResource("6_mgka1")
 
 [node name="cutsceneHandler" type="Node" parent="."]
-
-[node name="inventory_relations_handler" type="Node" parent="."]
-script = ExtResource("4_6j0cq")
-
-[node name="inventory_menu" parent="inventory_relations_handler" instance=ExtResource("2_np8a5")]
-process_mode = 1
-visible = false
-
-[node name="RadialMenu" parent="inventory_relations_handler/inventory_menu" index="0"]
-highlighted = null
-
-[node name="grabbed_item_name" type="Label" parent="inventory_relations_handler"]
-visible = false
-offset_right = 88.0
-offset_bottom = 23.0
-text = "base_name"
-
-[node name="item_menu" type="Control" parent="inventory_relations_handler"]
-visible = false
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="item_options_selection" parent="inventory_relations_handler/item_menu" instance=ExtResource("6_705ms")]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = -0.5
-anchor_top = -0.49
-anchor_right = 0.5
-anchor_bottom = 0.51
-offset_top = 0.0500031
-offset_bottom = 0.0499878
-line_width = 3
-number_of_slots = 2
-
-[node name="item_sounds" type="AudioStreamPlayer" parent="inventory_relations_handler"]
-
-[node name="full_inventory_menu" type="Control" parent="inventory_relations_handler"]
-visible = false
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = ExtResource("13_28qhh")
-
-[node name="blur" type="TextureRect" parent="inventory_relations_handler/full_inventory_menu"]
-material = SubResource("ShaderMaterial_gbsq5")
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = SubResource("PlaceholderTexture2D_bts20")
-
-[node name="ColorRect" type="ColorRect" parent="inventory_relations_handler/full_inventory_menu"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.360784, 0.364706, 0.462745, 0.380392)
-
-[node name="close" type="Button" parent="inventory_relations_handler/full_inventory_menu"]
-layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
-text = "close"
-
-[node name="equipped_items_menu" type="Control" parent="inventory_relations_handler"]
-visible = false
-layout_mode = 3
-anchor_left = 0.669
-anchor_right = 0.999
-anchor_bottom = 1.0
-offset_left = 0.311951
-offset_right = 0.151855
-script = ExtResource("7_8qyyk")
-metadata/_edit_use_anchors_ = true
-
-[node name="HBoxContainer" type="HBoxContainer" parent="inventory_relations_handler/equipped_items_menu"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-alignment = 2
-
-[node name="quiver" type="VBoxContainer" parent="inventory_relations_handler/equipped_items_menu/HBoxContainer"]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="inventory_relations_handler/equipped_items_menu/HBoxContainer/quiver"]
-layout_mode = 2
-text = "equipped_quiver"
-
-[node name="quiver_slot" type="Button" parent="inventory_relations_handler/equipped_items_menu/HBoxContainer/quiver"]
-layout_mode = 2
-text = "empty"
-icon = ExtResource("7_os0l1")
-
-[node name="quiver_storage_slots" type="VBoxContainer" parent="inventory_relations_handler/equipped_items_menu/HBoxContainer/quiver"]
-layout_mode = 2
-
-[node name="backpack" type="VBoxContainer" parent="inventory_relations_handler/equipped_items_menu/HBoxContainer"]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="inventory_relations_handler/equipped_items_menu/HBoxContainer/backpack"]
-layout_mode = 2
-text = "equipped_backpack"
-
-[node name="backpack_slot" type="Button" parent="inventory_relations_handler/equipped_items_menu/HBoxContainer/backpack"]
-layout_mode = 2
-text = "empty"
-icon = ExtResource("7_os0l1")
-
-[node name="backpack_storage_slots" type="VBoxContainer" parent="inventory_relations_handler/equipped_items_menu/HBoxContainer/backpack"]
-layout_mode = 2
-
-[node name="Button" type="Button" parent="inventory_relations_handler/equipped_items_menu"]
-layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
-
-[node name="grabbed_item_card" parent="inventory_relations_handler" instance=ExtResource("10_crpmm")]
-visible = false
-z_index = 20
-position = Vector2(415, 328)
-scale = Vector2(0.6, 0.6)
 
 [node name="postEffects" type="TextureRect" parent="."]
 visible = false
@@ -1009,5 +1464,3 @@ text = "loading level..."
 
 [node name="playSoundHandler" type="AudioStreamPlayer" parent="."]
 max_polyphony = 32
-
-[editable path="inventory_relations_handler/inventory_menu"]

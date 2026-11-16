@@ -40,7 +40,7 @@ func _ready():
 	health_handler.connect("took_damage",_on_took_damage)
 	health_handler.connect("limb_death" , _on_limb_death)
 
-func die(_t,_l):
+func die(_t=0,_l=0):
 	injured = 0
 	print("forest spider died")
 	call_deferred("queue_free")

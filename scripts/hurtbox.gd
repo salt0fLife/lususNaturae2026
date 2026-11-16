@@ -1,5 +1,5 @@
 @icon("res://assets/textures/icons/hurtbox.svg")
-extends StaticBody3D
+extends CharacterBody3D
 class_name hurtbox
 @export var health_handler : Node
 @export var limb_key : StringName 
@@ -20,8 +20,11 @@ func update_resistances() -> void:
 func take_damage(amount : int,type : int) -> int:
 	var dealt = get_real_amount(amount,type)
 	emit_signal("took_damage",dealt,type,limb_key)
-	Global.indicate_damage(dealt,type,global_position)
 	return dealt
+
+signal applied_effect #(type, amount)
+func apply_effect(amount : float,type : int) -> void:
+	emit_signal("applied_effect",amount,type)
 
 signal took_damage #(amount,type,limb)
 
@@ -29,6 +32,8 @@ func get_real_amount(amount : int, type : int) -> int:
 	var val = float(amount) * damage_multiplier
 	if health_handler == null:
 		return amount #just in case
+	if health_handler.effects.has(Global.status_effects.WEAKENED):
+		val *= 1.5
 	if health_handler.resistances.has(type):
 		val -= val*health_handler.resistances[type]
 		print("resistances found, " + str(amount) + " dealt, " +str(int(val)) + " recieved")

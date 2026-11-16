@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://scripts/forest_spider.gd" id="1_2pm46"]
 [ext_resource type="PackedScene" uid="uid://b21m67s1dsdtr" path="res://assets/entity_components/hurtbox.tscn" id="2_bghc6"]
 [ext_resource type="PackedScene" uid="uid://bo21wcw5m066m" path="res://assets/enemies_wip/forest_spider_test_anim.glb" id="2_euf3p"]
-[ext_resource type="Script" path="res://scripts/generic_health_handler.gd" id="3_1kdef"]
+[ext_resource type="PackedScene" uid="uid://bpwx2sjh1k4r6" path="res://assets/entity_components/health_handler.tscn" id="4_g7utp"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_fjwoi"]
 
@@ -137,7 +137,6 @@ limb_key = &"abdomen"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0174255, 0.0274658, 0.000173151)
 shape = SubResource("BoxShape3D_4lcig")
 
-[node name="health_handler" type="Node" parent="."]
-script = ExtResource("3_1kdef")
+[node name="health_handler" parent="." instance=ExtResource("4_g7utp")]
 
 [editable path="graphics/forest_spider_test_anim"]

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/hurtbox.gd" id="1_yakx6"]
 
-[node name="hurtbox" type="StaticBody3D"]
+[node name="hurtbox" type="CharacterBody3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 collision_layer = 32
 collision_mask = 0

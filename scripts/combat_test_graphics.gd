@@ -305,7 +305,7 @@ func step_sound(groups = []) -> void:
 	for g in groups:
 		if Global.surface_lookup.has(g):
 			var info = Global.surface_lookup[g]
-			var sound = Global.surface_step_sounds[info[Global.STEP_SOUNDS]].pick_random()
+			var sound = Global.surface_step_sounds[info[Global.STEP_SOUNDS]][0].pick_random()
 			audio_player.stream = load(sound)
 			audio_player.play()
 			return

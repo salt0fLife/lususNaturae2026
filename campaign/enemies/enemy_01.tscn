@@ -3,8 +3,8 @@
 [ext_resource type="Script" path="res://scripts/enemy_01.gd" id="1_02rl3"]
 [ext_resource type="Script" path="res://scripts/hurtbox.gd" id="2_372o4"]
 [ext_resource type="Shader" path="res://assets/shaders/stylized_character_material.gdshader" id="2_edxo5"]
-[ext_resource type="Script" path="res://scripts/generic_health_handler.gd" id="3_1loii"]
 [ext_resource type="FontFile" uid="uid://6bbwelw5v73r" path="res://assets/fonts/ANTQUAB.TTF" id="4_0cnss"]
+[ext_resource type="PackedScene" uid="uid://bpwx2sjh1k4r6" path="res://assets/entity_components/health_handler.tscn" id="5_himrd"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xs204"]
 
@@ -348,7 +348,7 @@ mesh = SubResource("BoxMesh_r2k0e")
 skeleton = NodePath("../..")
 surface_material_override/0 = SubResource("ShaderMaterial_6d0vf")
 
-[node name="hurtbox" type="StaticBody3D" parent="graphics/body" node_paths=PackedStringArray("health_handler")]
+[node name="hurtbox" type="CharacterBody3D" parent="graphics/body" node_paths=PackedStringArray("health_handler")]
 collision_layer = 32
 collision_mask = 0
 script = ExtResource("2_372o4")
@@ -381,12 +381,12 @@ libraries = {
 "": SubResource("AnimationLibrary_pyfau")
 }
 
-[node name="health_handler" type="Node" parent="."]
-script = ExtResource("3_1loii")
-max_health = 20
-
 [node name="Label3D" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.08587, 0)
 billboard = 1
 modulate = Color(0.890196, 0, 0, 1)
 font = ExtResource("4_0cnss")
+
+[node name="health_handler" parent="." instance=ExtResource("5_himrd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+max_health = 20

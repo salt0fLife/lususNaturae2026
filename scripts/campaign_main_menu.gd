@@ -210,6 +210,8 @@ func delete_save(indx : int) -> void: #just sets active to false in preview
 	populate_saves_list()
 
 func open_delete_save_dialogue():
+	if selected_save == -1:
+		return
 	var data = saves_list[selected_save]
 	var seconds = data[6]
 	var save_name = data[0]

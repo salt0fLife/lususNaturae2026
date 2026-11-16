@@ -1,4 +1,4 @@
-[gd_scene load_steps=104 format=3 uid="uid://cr72kg6xrvq30"]
+[gd_scene load_steps=106 format=3 uid="uid://cr72kg6xrvq30"]
 
 [ext_resource type="Shader" path="res://assets/shaders/parallax_grass.gdshader" id="1_3p6yo"]
 [ext_resource type="Texture2D" uid="uid://b816umjj6lem7" path="res://assets/textures/material/DebuggTexture.png" id="1_konvq"]
@@ -35,6 +35,7 @@
 [ext_resource type="PackedScene" uid="uid://dshwkiexhw5ij" path="res://assets/props/limbo_entrance.tscn" id="37_hlust"]
 [ext_resource type="Texture2D" uid="uid://e00cva6kixyt" path="res://assets/glb_temp/gcb_feminine_test_01_pupil.png" id="37_jmmmx"]
 [ext_resource type="Shader" path="res://assets/shaders/stylized_character_material.gdshader" id="38_s14pm"]
+[ext_resource type="PackedScene" uid="uid://ygo57us66p5v" path="res://assets/environment_components/effect_area.tscn" id="38_v8pls"]
 [ext_resource type="Texture2D" uid="uid://5dvbuqqegcj3" path="res://assets/textures/vfx/skyfish_shine.png" id="39_slay7"]
 [ext_resource type="PackedScene" uid="uid://b105kl2nrj3bn" path="res://assets/props/distant_mountain.tscn" id="39_tuwoo"]
 
@@ -844,6 +845,9 @@ shader_parameter/specular_power = 0.0
 shader_parameter/roughness = 1.0
 shader_parameter/metallic = 0.0
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_t21ee"]
+size = Vector3(5, 5, 7)
+
 [node name="debug_level_v2" type="Node3D"]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." groups=["grass"]]
@@ -1459,6 +1463,23 @@ surface_material_override/0 = SubResource("ShaderMaterial_ispye")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29, 0, 13)
 entrance_id = 1
 exit_pos = Vector3(5.5, 0, 8)
+
+[node name="effect_area" parent="." instance=ExtResource("38_v8pls")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41, 0, 12)
+effect_type = 4
+apply_amount = 2.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="effect_area"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2.52108, -3)
+shape = SubResource("BoxShape3D_t21ee")
+
+[node name="effect_area2" parent="." instance=ExtResource("38_v8pls")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47, 0, 12)
+effect_type = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="effect_area2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.52108, -0.5)
+shape = SubResource("BoxShape3D_t21ee")
 
 [connection signal="body_entered" from="launcher" to="launcher" method="_on_body_entered"]
 
