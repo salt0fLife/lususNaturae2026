@@ -55,7 +55,8 @@ const levels: Dictionary = {
 	"gameplay_test" : ["res://campaign/levels/gameplay_test_level.tscn","res://assets/textures/material/DebuggTexture.png"],
 	"limbo" : ["res://campaign/levels/limbo.tscn","res://assets/textures/sky/moon_phases/new.png"],
 	"town_cave" : ["res://campaign/levels/town_cave.tscn","res://assets/textures/material/debug_grid_texture.png"],
-	"starting_tunnels" : ["res://campaign/levels/starting_tunnels.tscn","res://assets/textures/material/DebuggTexture.png"]
+	"starting_tunnels" : ["res://campaign/levels/starting_tunnels.tscn","res://assets/textures/material/DebuggTexture.png"],
+	"chunk_world" : ["res://campaign/levels/chunk_world/chunk_world.tscn","res://assets/environment/foliage/old_pine/import/old_pine_lods_old_pine_color_flat.png"]
 }
 
 var levels_persistent_data: Dictionary = {
@@ -236,6 +237,29 @@ const bullet_hit_effects = {
 }
 
 const surface_step_sounds = {
+	DIRT_KEY:[
+		[
+			"res://assets/sounds/footsteps/dead_grass/dead_grass_light_01.ogg",
+			"res://assets/sounds/footsteps/dead_grass/dead_grass_light_02.ogg",
+			"res://assets/sounds/footsteps/dead_grass/dead_grass_light_03.ogg"
+		],
+		["res://assets/sounds/footsteps/dirt/footstepDirt1.wav","res://assets/sounds/footsteps/dirt/footstepStone2.wav",
+		"res://assets/sounds/footsteps/dead_grass/dead_grass_medium_01.ogg",
+		"res://assets/sounds/footsteps/dead_grass/dead_grass_medium_02.ogg",
+		"res://assets/sounds/footsteps/dead_grass/dead_grass_medium_03.ogg"
+		],
+		["res://assets/sounds/footsteps/dead_grass/dead_grass_heavy_01.ogg"]
+	],
+	WOOD_KEY:[
+		["res://assets/sounds/footsteps/wood/footstepWood1.wav"],
+		["res://assets/sounds/footsteps/wood/footstepWood2.wav"],
+		["res://assets/sounds/footsteps/wood/footstepWood3.wav"]
+	],
+	METAL_KEY:[
+		["res://assets/sounds/footsteps/metal/footstepMetal.wav"],
+		["res://assets/sounds/footsteps/metal/footstepMetal.wav"],
+		["res://assets/sounds/footsteps/metal/footstepMetal3.wav"]
+	],
 	GRASS_KEY:[
 		[#light
 			"res://assets/sounds/footsteps/dead_grass/dead_grass_light_01.ogg",

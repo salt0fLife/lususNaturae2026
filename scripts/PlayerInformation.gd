@@ -29,8 +29,6 @@ const player_scenes = {
 }
 
 signal updated_attributes
-var upgrades:Dictionary = {} #adds numbers to attributes or overrides booleans
-
 var attributes:Dictionary = {
 	"max_health" : 20, #max_food is the same as max_health, max health should not ever go down
 	"max_buffer_health" : 0, #the kind of max health armor can change, is different color and cannot be used to store food
@@ -71,6 +69,117 @@ var attributes:Dictionary = {
 	"lightning_resistance" : 0.0,
 	#TRUE_DAMAGE, #unavoidable
 }
+var default_attributes:Dictionary = {
+	"max_health" : 20, #max_food is the same as max_health, max health should not ever go down
+	"max_buffer_health" : 0, #the kind of max health armor can change, is different color and cannot be used to store food
+	"max_blood" : 40,
+	
+	#movement
+	"ground_acceleration" : 10.0,
+	"air_acceleration" : 2.0,
+	"ground_friction" : 4.0,
+	"crouching_speed" : 0.8,
+	"walking_speed" : 0.926,
+	"jogging_speed" : 3.0,
+	"sprinting_speed" : 7.75,
+	"dashing_speed" : 9.5,
+	"jump_strength" : 7.5,
+	"max_friction_decceleration" : 20.0,
+	"max_dash" : 3.0,
+	
+	#combat
+	"blood_return_multiplier" : 0.1,
+	"strength" : 1.0,
+	"finesse" : 1.0,
+	"arcane_affinity" : 1.0,
+	"divine_affinity" : 0.0,
+	"chaos_affinity" : 1.0,
+	
+	#resistences
+	"slice_resistance" : 0.0,
+	"puncture_resistance" : 0.0,
+	"bludgeon_resistance" : 0.0,
+	"holy_resistance" : -0.1,
+	"rot_resistance" : 0.0,
+	"poison_resistance" : 0.2,
+	"magic_resistance" : 0.0,
+	"bleed_resistance" : 0.0,
+	"fire_resistance" : -0.1,
+	"frost_resistance" : 0.2,
+	"lightning_resistance" : 0.0,
+	#TRUE_DAMAGE, #unavoidable
+}
+var max_attributes:Dictionary = {
+	"max_health" : 200, #max_food is the same as max_health, max health should not ever go down
+	"max_buffer_health" : 200, #the kind of max health armor can change, is different color and cannot be used to store food
+	"max_blood" : 400,
+	
+	#movement
+	"ground_acceleration" : 100.0,
+	"air_acceleration" : 20.0,
+	"ground_friction" : 40.0,
+	"crouching_speed" : 10.0,
+	"walking_speed" : 10.0,
+	"jogging_speed" : 15.0,
+	"sprinting_speed" : 30.0,
+	"dashing_speed" : 25.0,
+	"jump_strength" : 15.0,
+	"max_friction_decceleration" : 20.0,
+	"max_dash" : 10.0,
+	
+	#combat
+	"blood_return_multiplier" : 1.0,
+	"strength" : 100.0,
+	"finesse" : 100.0,
+	"arcane_affinity" : 100.0,
+	"divine_affinity" : 100.0,
+	"chaos_affinity" : 100.0,
+	
+	#resistences
+	"slice_resistance" : 1.0,
+	"puncture_resistance" : 1.0,
+	"bludgeon_resistance" : 1.0,
+	"holy_resistance" : 1.0,
+	"rot_resistance" : 1.0,
+	"poison_resistance" : 1.0,
+	"magic_resistance" : 1.0,
+	"bleed_resistance" : 1.0,
+	"fire_resistance" : 1.1,
+	"frost_resistance" : 1.0,
+	"lightning_resistance" : 1.0,
+	#TRUE_DAMAGE, #unavoidable
+}
+var always_show_attributes = [
+	"walking_speed",
+	"jogging_speed",
+	"sprinting_speed",
+	"jump_strength",
+	"max_dash",
+	"max_health", 
+	"max_blood",
+	"strength",
+	"finesse",
+]
+
+func recalculate_attributes() -> void:
+	attributes = default_attributes.duplicate()
+	for i in range(0,inventory.size()):
+		var item_media = inventory[i]
+		if !item_media.is_empty():
+			var item_info = Items.list[item_media[0]]
+			if item_info[Items.INDEX_TYPE] == Items.type.EQUIPMENT:
+				var item_data = item_media[1]
+				var attribute_modifiers = item_info[Items.INDEX_DATA][0]
+				
+				for key in attribute_modifiers.keys():
+					var val = attribute_modifiers[key]
+					if attributes.has(key):
+						match typeof(val):
+							TYPE_BOOL:attributes[key] = val
+							_: attributes[key] += val
+					else:
+						attributes[key] = val
+	emit_signal("updated_attributes")
 
 var resistace_keys:Array = [ #NOTE be sure to update this with damage_types
 	"slice_resistance",

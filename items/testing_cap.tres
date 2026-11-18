@@ -4,7 +4,9 @@
 
 [resource]
 script = ExtResource("1_hcgnx")
-attribute_changes = {}
+attribute_changes = {
+"max_health": 4.0
+}
 internal_reference_name = "testing_cap"
 display_name = "testing cap"
 item_style = 13
@@ -12,7 +14,7 @@ sounds = 0
 animations = 0
 model_path = "res://assets/debug/debug_object.tscn"
 has_deformations = false
-texture_path = "res://assets/textures/material/debug_grid_texture.png"
+texture_path = "res://assets/textures/gui/items/64xref.png"
 interactions = {}
 equipment_id = 4
 collision_shape = Vector3(1, 1, 1)

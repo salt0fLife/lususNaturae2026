@@ -5,8 +5,8 @@ uniform float specular_highlight_day = 0.01;
 uniform float sh_day_power :hint_range(0.0, 1.0) = 0.0;
 global uniform float day_color_influence;
 
-global uniform vec2 SunshineClouds_WindDirection;
-global uniform float SunshineClouds_WindSpeed;
+uniform vec2 SunshineClouds_WindDirection = vec2(0.0,0.0);
+uniform float SunshineClouds_WindSpeed = 1.0;
 
 global uniform float SunshineClouds_CloudsGlobalScale;
 global uniform float SunshineClouds_CloudsBaseNoiseScale;

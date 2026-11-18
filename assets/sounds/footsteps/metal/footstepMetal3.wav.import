@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://tacjjr8v53tb"
-path="res://.godot/imported/footstepMatal3.wav-643dabcbc53ae58729e145fbcf9d67c9.sample"
+path="res://.godot/imported/footstepMetal3.wav-1e86bb209cc0246283ca2ed0259706ed.sample"
 
 [deps]
 
-source_file="res://assets/sounds/footsteps/metal/footstepMatal3.wav"
-dest_files=["res://.godot/imported/footstepMatal3.wav-643dabcbc53ae58729e145fbcf9d67c9.sample"]
+source_file="res://assets/sounds/footsteps/metal/footstepMetal3.wav"
+dest_files=["res://.godot/imported/footstepMetal3.wav-1e86bb209cc0246283ca2ed0259706ed.sample"]
 
 [params]
 

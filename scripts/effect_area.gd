@@ -12,7 +12,6 @@ func _process(delta):
 		apply_effect()
 
 func apply_effect() -> void:
-	print("checking")
 	var d = []
 	for b in get_overlapping_bodies():
 		if b.is_in_group("player"):

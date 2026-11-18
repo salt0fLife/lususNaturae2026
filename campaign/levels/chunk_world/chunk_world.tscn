@@ -1,0 +1,38 @@
+[gd_scene load_steps=9 format=3 uid="uid://cc0ovtkdlvmnd"]
+
+[ext_resource type="Script" path="res://scripts/chunk_world.gd" id="1_no2pa"]
+[ext_resource type="PackedScene" uid="uid://btqhlme3tqi1f" path="res://assets/environment_effects/dynamic_environment.tscn" id="2_n6a7d"]
+[ext_resource type="Texture2D" uid="uid://dshhwvx4ekhaa" path="res://assets/textures/material/debug_grid_texture.png" id="2_tv0jp"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_t48hq"]
+noise_type = 2
+frequency = 0.0206
+fractal_type = 0
+cellular_return_type = 2
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_tgrsu"]
+frequency = 0.0048
+fractal_type = 2
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_h0uqi"]
+fractal_type = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r5sbj"]
+albedo_color = Color(0.286275, 0.435294, 0.239216, 1)
+albedo_texture = ExtResource("2_tv0jp")
+
+[sub_resource type="BoxMesh" id="BoxMesh_xfery"]
+
+[node name="chunk_world" type="Node3D"]
+script = ExtResource("1_no2pa")
+height_noise = SubResource("FastNoiseLite_t48hq")
+tree_density = SubResource("FastNoiseLite_tgrsu")
+forest_noise = SubResource("FastNoiseLite_h0uqi")
+ground_mat = SubResource("StandardMaterial3D_r5sbj")
+
+[node name="chunk_handler" type="Node" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_xfery")
+
+[node name="dynamic_environment" parent="." instance=ExtResource("2_n6a7d")]

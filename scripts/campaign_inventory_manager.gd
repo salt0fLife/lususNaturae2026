@@ -6,6 +6,12 @@ var hotbar_downtimer = 0.0
 var selected_item = false
 var sel_item_index = 0
 
+func _ready():
+	PlayerInformation.connect("update_inventory", update_inventory_graphics)
+	PlayerInformation.connect("updated_attributes",update_player_stat_display)
+	update_inventory_graphics()
+	update_player_stat_display()
+
 func _input(event):
 	if Input.is_action_just_pressed("inventory"):
 		set_inventory_open(!is_open)
@@ -40,7 +46,7 @@ func _input(event):
 						update_selected_item()
 			else:
 				#swap the items in inventory but keep same index as selected
-				var e_id = PlayerInformation.inventory[sel_item_index][Items.INDEX_EQUIPMENT_ID]
+				var e_id = Items.list[PlayerInformation.inventory[sel_item_index][0]][Items.INDEX_EQUIPMENT_ID]
 				var s = get_selection(e_id)
 				if s == sel_item_index:
 					selected_item = false
@@ -48,25 +54,78 @@ func _input(event):
 				elif s != -1:
 					var temp = PlayerInformation.swap_inventory_slot(sel_item_index,PlayerInformation.inventory[s])
 					PlayerInformation.set_inventory_slot(s,temp)
+					PlayerInformation.recalculate_attributes()
+					
+				if PlayerInformation.inventory[sel_item_index].is_empty():
+					selected_item = false
+				else:
+					update_selected_item()
 
 func update_selected_item() -> void:
 	if sel_item_index == -1:
 		return
-	
 	$inventory/selected_item/Label.text = PlayerInformation.inventory[sel_item_index][Items.INDEX_NAME]
 
 func change_held_item_index(indx : int) -> void:
 	PlayerInformation.change_held_item(indx)
-	update_hotbar_graphics()
+	show_hotbar()
 
-func update_hotbar_graphics() -> void:
+func show_hotbar() -> void:
 	hotbar_downtimer = 4.5
 	var t = get_tree().create_tween()
 	t.tween_property(hotbar_panel,"position",Vector2(0.0,0.0),0.1)
 
 func update_inventory_graphics() -> void:
+	var empty = load("res://assets/textures/gui/items/64xblank.png")
+	for i in range(0,buttons.size()):
+		if i >= PlayerInformation.inventory.size():
+			printerr("invalid inventory size of " + str(PlayerInformation.inventory.size()))
+			return
+		var but = buttons[i]
+		var item_media = PlayerInformation.inventory[i]
+		
+		if item_media.is_empty():
+			but.texture_normal = empty
+		else:
+			var item_info = Items.list[item_media[0]]
+			but.texture_normal = load(item_info[Items.INDEX_TEXTURE])
+
+@onready var stat_label_handler = $inventory/stats/VBoxContainer/label_container
+func update_player_stat_display() -> void:
+	for old in stat_label_handler.get_children(false):
+		old.queue_free()
 	
-	pass
+	for key in PlayerInformation.attributes.keys():
+		var val = PlayerInformation.attributes[key]
+		var def_val = PlayerInformation.default_attributes[key]
+		var max_val = PlayerInformation.max_attributes[key]
+		if val != def_val or PlayerInformation.always_show_attributes.has(key):
+			var l = Label.new()
+			l.text = key + " " + str(val)
+			
+			if typeof(val) == TYPE_FLOAT:
+				var percentage = remap(val,def_val,max_val,0.0,1.0)
+				if val == max_val:
+					l.text += " MAX"
+				elif percentage > 0.9:
+					l.text += " exalted"
+				elif percentage > 0.75:
+					l.text += " advanced"
+				elif percentage > 0.5:
+					l.text += " balanced"
+				elif percentage > 0.25:
+					l.text += " rookie"
+				elif percentage > 0.1:
+					l.text += " beginner"
+				elif percentage == 0.0:
+					l.text += " default"
+				elif percentage > -0.2:
+					l.text += " low"
+				elif percentage > -0.5:
+					l.text += " terrible"
+				else:
+					l.text += " unspeakable"
+			stat_label_handler.add_child(l)
 
 @onready var inventory_panel = $inventory
 @onready var hotbar_panel = $hotbar
@@ -78,14 +137,14 @@ func set_inventory_open(val : bool) -> void:
 	if val:
 		Global.in_game_mouse = true
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-		update_hotbar_graphics()
+		show_hotbar()
 	else:
 		pretend_empty_index = -1
 		Global.in_game_mouse = false
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _process(delta):
-	sel_item_info = selected_item
+	sel_item_info.visible = selected_item
 	if selected_item:
 		sel_item_info.position = get_viewport().get_mouse_position()
 	

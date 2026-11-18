@@ -50,15 +50,16 @@ func _ready():
 	PlayerInformation.set_health(PlayerInformation.health)
 
 func update_attributes() -> void:
-	for k in PlayerInformation.attributes.keys():
-		var val = PlayerInformation.attributes[k]
-		if PlayerInformation.upgrades.has(k):
-			match typeof(val):
-				TYPE_BOOL:val = PlayerInformation.upgrades[k]
-				TYPE_FLOAT:val += PlayerInformation.upgrades[k]
-				TYPE_INT:val += PlayerInformation.upgrades[k]
-				_:val = PlayerInformation.upgrades[k]
-		la[k] = val
+	la = PlayerInformation.attributes #calculate attributes in playerinfo now
+	#for k in PlayerInformation.attributes.keys():
+		#var val = PlayerInformation.attributes[k]
+		#if PlayerInformation.upgrades.has(k):
+			#match typeof(val):
+				#TYPE_BOOL:val = PlayerInformation.upgrades[k]
+				#TYPE_FLOAT:val += PlayerInformation.upgrades[k]
+				#TYPE_INT:val += PlayerInformation.upgrades[k]
+				#_:val = PlayerInformation.upgrades[k]
+		#la[k] = val
 
 func update_held_item_graphics() -> void:
 	for old in held_item_handler.get_children(false):
