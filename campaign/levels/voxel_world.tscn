@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://jxly1k4p7otb"]
+
+[ext_resource type="Script" path="res://scripts/voxel_world.gd" id="1_xybcx"]
+
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_7g5at"]
+
+[node name="voxel_world" type="Node3D"]
+script = ExtResource("1_xybcx")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("ImmediateMesh_7g5at")

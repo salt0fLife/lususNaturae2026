@@ -6,7 +6,7 @@
 [ext_resource type="Script" path="res://scripts/spinning_sun.gd" id="4_nlc57"]
 [ext_resource type="PackedScene" uid="uid://rggfr8yhq4vg" path="res://assets/effects/fancy_lens_flare.tscn" id="5_ayvvx"]
 
-[sub_resource type="Shader" id="Shader_hcxqm"]
+[sub_resource type="Shader" id="Shader_j07ik"]
 code = "//
 //// NOTE: Shader automatically converted from Godot Engine 4.2.1.stable's PhysicalSkyMaterial.
 //
@@ -248,7 +248,7 @@ void sky() {
 }"
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_b4e47"]
-shader = SubResource("Shader_hcxqm")
+shader = SubResource("Shader_j07ik")
 shader_parameter/physical_effect = 1.0
 shader_parameter/rayleigh = 2.0
 shader_parameter/rayleigh_color = Color(0.454902, 0.564706, 0.768627, 1)
@@ -275,12 +275,12 @@ shader_parameter/shooting_star_duration = 2.0
 shader_parameter/shooting_star_size = 2.885
 shader_parameter/shooting_star_sampler = ExtResource("2_wplnj")
 
-[sub_resource type="Sky" id="Sky_5262a"]
+[sub_resource type="Sky" id="Sky_c7apd"]
 sky_material = SubResource("ShaderMaterial_b4e47")
 
 [sub_resource type="Environment" id="Environment_fknbc"]
 background_mode = 2
-sky = SubResource("Sky_5262a")
+sky = SubResource("Sky_c7apd")
 ambient_light_source = 2
 ambient_light_color = Color(0.0941176, 0.113725, 0.0823529, 1)
 ambient_light_energy = 2.0

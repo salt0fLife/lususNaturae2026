@@ -24,6 +24,7 @@ uniform vec3 uv2_offset;
 uniform float wind_speed_effect = 1.0;
 uniform float wind_strength = 1.0;
 uniform vec3 backlight : source_color;
+uniform float alpha_clip_kindness = 1.0;
 #include "res://assets/shaders/cloud_shadows.gdshaderinc"
 
 global uniform float vertex_snap_scale;
@@ -51,7 +52,7 @@ void fragment() {
 	ALBEDO = mix(albedo.rgb * albedo_tex.rgb, albedo_day.rgb * albedo_day_tex.rgb,day_color_power*day_color_influence);
 	float mono = (ALBEDO.r + ALBEDO.g + ALBEDO.b)*0.333333;
 	ALBEDO = mix(ALBEDO, vec3(mono,mono,mono),monochrome);
-	ALPHA = round(albedo_tex.a);
+	ALPHA = clamp(round(albedo_tex.a*alpha_clip_kindness),0.0,1.0);
 	BACKLIGHT = backlight;
 	float c_n = (NORMAL.x + NORMAL.y+NORMAL.z) * 0.333333;
 	//if (((sin(c_n * PI*2.0) + dot(NORMAL, CAMERA_DIRECTION_WORLD-NODE_POSITION_WORLD)) > roughness)){

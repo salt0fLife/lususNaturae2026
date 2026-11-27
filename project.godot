@@ -20,10 +20,11 @@ config/icon="res://icon.svg"
 
 SaveHandler="*res://internal/SaveHandler.gd"
 Global="*res://internal/Global.gd"
-Settings="*res://scripts/Settings.gd"
-PlayerInformation="*res://scripts/PlayerInformation.gd"
+Settings="*res://internal/Settings.gd"
+PlayerInformation="*res://internal/PlayerInformation.gd"
 Items="*res://scripts/items.gd"
 MusicHandler="*res://internal/musicHandler.gd"
+VoxelInformation="*res://internal/VoxelInformation.gd"
 
 [display]
 

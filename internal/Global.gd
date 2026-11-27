@@ -40,23 +40,24 @@ var major_points_reached:Array = []
 var limbo_entrances_unlocked:Array = []
 
 const levels: Dictionary = {
-	"debug" : ["res://campaign/levels/debug_level.tscn","res://assets/textures/gui/suits/murrey_small.png"],
-	"debug_v2" : ["res://campaign/levels/debug_level_v2.tscn","res://assets/textures/gui/loading_screens/debug_level_2_l_bgr.png"],
-	"level_01" : ["res://campaign/levels/level_1.tscn","res://assets/textures/material/DebuggTexture.png"],
-	"level_001" : ["res://campaign/levels/level_001.tscn","res://assets/textures/material/DebuggTexture.png"],
-	"lighting_test" : ["res://campaign/levels/baked_lighting_test_level.tscn","res://assets/textures/material/DebuggTexture.png"],
-	"dark_rooms" : ["res://campaign/levels/dark_rooms.tscn","res://assets/textures/material/DebuggTexture.png"],
-	"stone_forest" : ["res://campaign/levels/stone_forest.tscn","res://assets/textures/material/DebuggTexture.png"],
-	"warzone_laboratory" : ["res://campaign/levels/warzone_laboratory.tscn","res://assets/textures/material/DebuggTexture.png"],
-	"canyon_cave_entrance" : ["res://campaign/levels/canyon_cave_entrance.tscn","res://assets/textures/material/DebuggTexture.png"],
-	"abandoned_laboratory" : ["res://campaign/levels/abandoned_laboratory.tscn","res://assets/textures/material/DebuggTexture.png"],
-	"laboratory_courtyard" : ["res://campaign/levels/laboratory_courtyard.tscn","res://assets/textures/gui/suits/gilt_obscure_small.png"],
-	"spiders_domain" : ["res://campaign/levels/spiders_domain/spiders_domain.tscn","res://assets/textures/material/DebuggTexture.png"],
-	"gameplay_test" : ["res://campaign/levels/gameplay_test_level.tscn","res://assets/textures/material/DebuggTexture.png"],
-	"limbo" : ["res://campaign/levels/limbo.tscn","res://assets/textures/sky/moon_phases/new.png"],
-	"town_cave" : ["res://campaign/levels/town_cave.tscn","res://assets/textures/material/debug_grid_texture.png"],
-	"starting_tunnels" : ["res://campaign/levels/starting_tunnels.tscn","res://assets/textures/material/DebuggTexture.png"],
-	"chunk_world" : ["res://campaign/levels/chunk_world/chunk_world.tscn","res://assets/environment/foliage/old_pine/import/old_pine_lods_old_pine_color_flat.png"]
+	"debug" : ["res://campaign/levels/debug_level.tscn","res://assets/textures/gui/suits/murrey_small.png",false],
+	"debug_v2" : ["res://campaign/levels/debug_level_v2.tscn","res://assets/textures/gui/loading_screens/debug_level_2_l_bgr.png",false],
+	"level_01" : ["res://campaign/levels/level_1.tscn","res://assets/textures/material/DebuggTexture.png",false],
+	"level_001" : ["res://campaign/levels/level_001.tscn","res://assets/textures/material/DebuggTexture.png",false],
+	"lighting_test" : ["res://campaign/levels/baked_lighting_test_level.tscn","res://assets/textures/material/DebuggTexture.png",false],
+	"dark_rooms" : ["res://campaign/levels/dark_rooms.tscn","res://assets/textures/material/DebuggTexture.png",false],
+	"stone_forest" : ["res://campaign/levels/stone_forest.tscn","res://assets/textures/material/DebuggTexture.png",false],
+	"warzone_laboratory" : ["res://campaign/levels/warzone_laboratory.tscn","res://assets/textures/material/DebuggTexture.png",false],
+	"canyon_cave_entrance" : ["res://campaign/levels/canyon_cave_entrance.tscn","res://assets/textures/material/DebuggTexture.png",false],
+	"abandoned_laboratory" : ["res://campaign/levels/abandoned_laboratory.tscn","res://assets/textures/material/DebuggTexture.png",false],
+	"laboratory_courtyard" : ["res://campaign/levels/laboratory_courtyard.tscn","res://assets/textures/gui/suits/gilt_obscure_small.png",false],
+	"spiders_domain" : ["res://campaign/levels/spiders_domain/spiders_domain.tscn","res://assets/textures/material/DebuggTexture.png",false],
+	"gameplay_test" : ["res://campaign/levels/gameplay_test_level.tscn","res://assets/textures/material/DebuggTexture.png",false],
+	"limbo" : ["res://campaign/levels/limbo.tscn","res://assets/textures/sky/moon_phases/new.png",false],
+	"town_cave" : ["res://campaign/levels/town_cave.tscn","res://assets/textures/material/debug_grid_texture.png",false],
+	"starting_tunnels" : ["res://campaign/levels/starting_tunnels.tscn","res://assets/textures/material/DebuggTexture.png",false],
+	"chunk_world" : ["res://campaign/levels/chunk_world/chunk_world.tscn","res://assets/environment/foliage/old_pine/import/old_pine_lods_old_pine_color_flat.png",false],
+	"voxel_world" : ["res://campaign/levels/voxel_world.tscn","res://assets/textures/gui/backgrounds/10212026.png",true]
 }
 
 var levels_persistent_data: Dictionary = {

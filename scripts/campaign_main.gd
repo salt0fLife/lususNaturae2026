@@ -140,7 +140,6 @@ func change_level(level_key : String, update_persistent_data = true) -> void:
 	if changing_level:
 		printerr("already loading different level")
 		return
-	
 	loading_screen.visible = true
 	level_status = 0.0
 	set_paused(true)
@@ -153,6 +152,14 @@ func change_level(level_key : String, update_persistent_data = true) -> void:
 	for old in worldHandler.get_children(false):
 		old.queue_free()
 	level = level_key
+	
+	if Global.levels[level_key][2]:
+		VoxelInformation.set_world(level_key)
+		VoxelInformation.set_active(true)
+	else:
+		VoxelInformation.set_active(false)
+	
+	
 	level_to_change_too = Global.levels[level][0]
 	ResourceLoader.load_threaded_request(Global.levels[level][0])
 	changing_level = true

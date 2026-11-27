@@ -18,7 +18,8 @@ func change_player_scene(key : int) -> void:
 	emit_signal("change_player", key)
 
 const player_scenes = {
-	01 : ["res://campaign/player/player_01.tscn"],
+	#01 : ["res://campaign/player/player_01.tscn"],
+	01 : ["res://campaign/player/player_default_campaign.tscn"],
 	02 : ["res://campaign/player/player_default.tscn"],
 	99 : ["res://campaign/player/player_99.tscn"],
 	00 : ["res://campaign/player/player_character_test_model.tscn"],
