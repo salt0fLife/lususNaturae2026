@@ -1,11 +1,43 @@
-[gd_scene load_steps=3 format=3 uid="uid://jxly1k4p7otb"]
+[gd_scene load_steps=9 format=3 uid="uid://jxly1k4p7otb"]
 
 [ext_resource type="Script" path="res://scripts/voxel_world.gd" id="1_xybcx"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j4xje"]
+cull_mode = 2
+vertex_color_use_as_albedo = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_bg12m"]
+noise_type = 0
+
 [sub_resource type="ImmediateMesh" id="ImmediateMesh_7g5at"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_xogbo"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_70004"]
+
+[sub_resource type="Sky" id="Sky_u3g61"]
+sky_material = SubResource("ProceduralSkyMaterial_70004")
+
+[sub_resource type="Environment" id="Environment_3yotd"]
+background_mode = 2
+sky = SubResource("Sky_u3g61")
 
 [node name="voxel_world" type="Node3D"]
 script = ExtResource("1_xybcx")
+ground_mat = SubResource("StandardMaterial3D_j4xje")
+height_noise = SubResource("FastNoiseLite_bg12m")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 mesh = SubResource("ImmediateMesh_7g5at")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 0)
+mesh = SubResource("BoxMesh_xogbo")
+
+[node name="chunkHandler" type="Node" parent="."]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.707107, 0.683013, -0.183013, 0, 0.258819, 0.965926, 0.707107, -0.683013, 0.183013, 0, 0, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_3yotd")
