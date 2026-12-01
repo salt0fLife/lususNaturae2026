@@ -145,6 +145,8 @@ shader_parameter/uv2_offset = null
 shader_parameter/specular_highlight = 0.26
 shader_parameter/specular_highlight_day = 0.015
 shader_parameter/sh_day_power = 1.0
+shader_parameter/SunshineClouds_WindDirection = Vector2(0, 0)
+shader_parameter/SunshineClouds_WindSpeed = 1.0
 shader_parameter/texture_albedo = ExtResource("7_nox7n")
 shader_parameter/texture_albedo_day = ExtResource("7_nox7n")
 shader_parameter/specular_mult = Color(1, 1, 1, 1)
@@ -426,6 +428,8 @@ shader_parameter/uv2_offset = null
 shader_parameter/specular_highlight = 0.04
 shader_parameter/specular_highlight_day = 0.01
 shader_parameter/sh_day_power = 0.0
+shader_parameter/SunshineClouds_WindDirection = Vector2(0, 0)
+shader_parameter/SunshineClouds_WindSpeed = 1.0
 shader_parameter/texture_albedo = ExtResource("16_3unrx")
 shader_parameter/specular_mult = Color(1, 1, 1, 1)
 shader_parameter/luminance_gradient = SubResource("GradientTexture1D_4rnfc")
@@ -498,6 +502,7 @@ radius = 200.0
 height = 400.0
 
 [node name="combat_test_player" type="CharacterBody3D" groups=["player"]]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, 0, 0)
 collision_layer = 6
 script = ExtResource("1_t5q6g")
 sprint_speed = 7.0

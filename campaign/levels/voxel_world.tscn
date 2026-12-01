@@ -1,10 +1,13 @@
-[gd_scene load_steps=9 format=3 uid="uid://jxly1k4p7otb"]
+[gd_scene load_steps=14 format=3 uid="uid://jxly1k4p7otb"]
 
 [ext_resource type="Script" path="res://scripts/voxel_world.gd" id="1_xybcx"]
+[ext_resource type="Texture2D" uid="uid://brkjyruvhmoqw" path="res://assets/textures/material/dirt_albedo.png" id="2_qllsl"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j4xje"]
 cull_mode = 2
 vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_qllsl")
+uv1_triplanar = true
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_bg12m"]
 noise_type = 0
@@ -21,6 +24,36 @@ sky_material = SubResource("ProceduralSkyMaterial_70004")
 [sub_resource type="Environment" id="Environment_3yotd"]
 background_mode = 2
 sky = SubResource("Sky_u3g61")
+
+[sub_resource type="BoxMesh" id="BoxMesh_iv8cn"]
+
+[sub_resource type="Shader" id="Shader_wh27k"]
+code = "// NOTE: Shader automatically converted from Godot Engine 4.2.1.stable's StandardMaterial3D.
+
+shader_type spatial;
+render_mode unshaded,wireframe;
+uniform vec4 albedo : source_color;
+
+void vertex() {
+}
+
+
+
+void fragment() {
+	ALBEDO = albedo.rgb;
+	ALPHA = 1.0;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3ic40"]
+render_priority = 0
+shader = SubResource("Shader_wh27k")
+shader_parameter/albedo = Color(0.976471, 0.647059, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fapi5"]
+render_priority = 0
+shader = SubResource("Shader_wh27k")
+shader_parameter/albedo = Color(0.584314, 0.121569, 0.0784314, 1)
 
 [node name="voxel_world" type="Node3D"]
 script = ExtResource("1_xybcx")
@@ -41,3 +74,24 @@ transform = Transform3D(0.707107, 0.683013, -0.183013, 0, 0.258819, 0.965926, 0.
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_3yotd")
+
+[node name="cameraTrack" type="Node3D" parent="."]
+
+[node name="RayCast3D" type="RayCast3D" parent="cameraTrack"]
+target_position = Vector3(0, 0, -15)
+
+[node name="cursor" type="Node3D" parent="cameraTrack"]
+top_level = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="cameraTrack/cursor"]
+mesh = SubResource("BoxMesh_iv8cn")
+surface_material_override/0 = SubResource("ShaderMaterial_3ic40")
+
+[node name="cursor2" type="Node3D" parent="cameraTrack"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1, 0)
+top_level = true
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="cameraTrack/cursor2"]
+mesh = SubResource("BoxMesh_iv8cn")
+skeleton = NodePath("../../cursor")
+surface_material_override/0 = SubResource("ShaderMaterial_fapi5")

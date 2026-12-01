@@ -150,7 +150,7 @@ func change_level(level_key : String, update_persistent_data = true) -> void:
 				p.save_data(Global.save_filepath)
 	
 	for old in worldHandler.get_children(false):
-		old.queue_free()
+		old.call_deferred("queue_free")
 	level = level_key
 	
 	if Global.levels[level_key][2]:

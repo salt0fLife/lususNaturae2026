@@ -13,7 +13,8 @@ func set_world(new_key:String) -> void:
 enum {
 	V_AIR,
 	V_DIRT,
-	V_STONE
+	V_STONE,
+	V_WOOD
 }
 
 enum {
@@ -37,7 +38,12 @@ const info = {
 		transparent : false,
 		color : Color.DIM_GRAY,
 		scale : 0.75
-	}
+	},
+	V_WOOD : {
+		transparent : false,
+		color : Color.BROWN,
+		scale : 0.25
+	},
 }
 
 
