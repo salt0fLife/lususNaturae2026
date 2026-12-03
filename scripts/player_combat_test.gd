@@ -488,6 +488,9 @@ var airborn = false
 var coyote_time:float = 0
 @export var max_coyote_time :float = 0.1
 func _physics_process(delta):
+	if !VoxelHandler.is_safe(position):
+		return
+	
 	# Add the gravity.
 	if swimming:
 		velocity -= velocity*0.5*delta
@@ -864,6 +867,8 @@ func use_held_item(special = false):
 			print("swung hammer")
 		Items.type.BOW:
 			start_using_bow(special)
+		Items.type.VOXEL:
+			VoxelHandler.set_block(get_look_dir()*2.0+look_dir_reference.global_position,PlayerInformation.get_held_item_data()[Items.INDEX_DATA][0])
 
 func release_held_item(special = false):
 	var data = PlayerInformation.get_held_item_data()

@@ -3,8 +3,8 @@ extends CharacterBody3D
 @onready var cameraHandler = $graphics/camera_handler
 @onready var interaction_sightline = $graphics/camera_handler/interaction_sightline
 @onready var weapon_handler = $graphics/camera_handler/weapon_handler
-@onready var held_item_handler = $graphics/camera_handler/inEngineHands/right/item_handler
-@onready var anim = $graphics/AnimationPlayer
+@onready var held_item_handler = $graphics/camera_handler/hands/fp_hands_wip/metarig_001/Skeleton3D/BoneAttachment3D/Node3D#$graphics/camera_handler/inEngineHands/right/item_handler
+@onready var anim = $graphics/camera_handler/hands/fp_hands_wip/AnimationPlayer#$graphics/AnimationPlayer
 @onready var action_anim = $graphics/action_player
 
 @export var mouse_sensitivity:float = 2.5
@@ -180,31 +180,138 @@ func _process(delta):
 		if blood_loss_timer > 1.0:
 			blood_loss_timer -= 1.0
 			PlayerInformation.set_blood(PlayerInformation.blood-1)
+#
+#func get_movement_anim(key:StringName) -> StringName:
+	#var d = PlayerInformation.get_held_item_data()
+	#var t = -1
+	#if !d.is_empty():
+		#t = d[Items.INDEX_ANIMATIONS]
+	#match key:
+		#"walk":
+			#match t:
+				#Items.animation.SWORD_ANIM:return "walk_sword"
+				#_:return "walk_empty"
+		#"jog":
+			#match t:
+				#Items.animation.SWORD_ANIM:return "jog_sword"
+				#_:return "jog_empty"
+		#"idle":
+			#match t:
+				#Items.animation.SWORD_ANIM:return"idle_sword"
+				#_:return "idle_empty"
+		#"sprint":
+			#match t:
+				#Items.animation.SWORD_ANIM:return"sprint_sword"
+				#_:return "sprint_empty"
+		#_:
+			#return "RESET"
 
-func get_movement_anim(key:StringName) -> StringName:
-	var d = PlayerInformation.get_held_item_data()
-	var t = -1
-	if !d.is_empty():
-		t = d[Items.INDEX_ANIMATIONS]
-	match key:
-		"walk":
-			match t:
-				Items.animation.SWORD_ANIM:return "walk_sword"
-				_:return "walk_empty"
-		"jog":
-			match t:
-				Items.animation.SWORD_ANIM:return "jog_sword"
-				_:return "jog_empty"
+
+func get_movement_anim(movement : String) -> String:
+	var held_item_data = PlayerInformation.get_held_item_data()
+	
+	match movement:
 		"idle":
-			match t:
-				Items.animation.SWORD_ANIM:return"idle_sword"
-				_:return "idle_empty"
-		"sprint":
-			match t:
-				Items.animation.SWORD_ANIM:return"sprint_sword"
-				_:return "sprint_empty"
+			if held_item_data == []:
+				return "idle_empty_shown"
+				#if combat_stance > 0.0:
+					#return "idle_empty_shown"
+				#else:
+					#return "idle_empty_shown"#"idle_empty"#"idle_empty_shown" ##lol cant decide
+			else:
+				match held_item_data[Items.INDEX_ANIMATIONS]:
+					Items.animation.BREAD_ANIM:
+						return "idle_holding_bread-metarig_001"
+					Items.animation.SWORD_ANIM:
+						if !velocity.length() > 1.0:
+							return "idle_holding_sword"
+						else:
+							return "walk_holding_sword"
+					Items.animation.GUN_ANIM:
+						return "idle_holding_gun"
+					Items.animation.HAMMER_ANIM:
+						return "idle_holding_hammer"
+					#Items.animation.BOW_ANIM:
+						#if drawing_bow:
+							#return "idle_holding_bow_drawn"
+						#elif bow_loaded:
+							#return "idle_holding_bow_loaded"
+						#else: return "idle_holding_bow_empty"
+					_:
+						return "idle_holding_bread-metarig_001"
+		"sprinting":
+			if held_item_data == []:
+				#return "idle_empty_shown"
+				return "run_empty-metarig_001"
+			else:
+				match held_item_data[Items.INDEX_ANIMATIONS]:
+					Items.animation.BREAD_ANIM:
+						return "run_holding_bread"
+					Items.animation.SWORD_ANIM:
+						return "run_holding_sword_fancifully"
+						#return "idle_holding_sword"
+					Items.animation.GUN_ANIM:
+						return "run_holding_gun"
+					Items.animation.HAMMER_ANIM:
+						return "run_holding_hammer"
+					#Items.animation.BOW_ANIM:
+						#if drawing_bow:
+							#return "idle_holding_bow_drawn"
+						#elif bow_loaded:
+							#return "idle_holding_bow_loaded"
+						#else: return "idle_holding_bow_empty"
+					_:
+						return "run_holding_sword"
+		"jump":
+			return "jump_empty"
+		#"wall_run":
+			#var a_w_n = last_wall_run_normal * graphics.transform.basis
+			#if a_w_n.x > 0.0:
+				#return "wall_run_left_empty"
+			#else:
+				#return "wall_run_right_empty"
+		"falling":
+			if held_item_data == []:
+				return "falling_empty"
+			else:
+				match held_item_data[Items.INDEX_ANIMATIONS]:
+					Items.animation.SWORD_ANIM:
+						return "idle_holding_sword"
+					Items.animation.GUN_ANIM:
+						return "idle_holding_gun"
+					Items.animation.HAMMER_ANIM:
+						return "idle_holding_hammer"
+					#Items.animation.BOW_ANIM:
+						#if drawing_bow:
+							#return "idle_holding_bow_drawn"
+						#elif bow_loaded:
+							#return "idle_holding_bow_loaded"
+						#else: return "idle_holding_bow_empty"
+					_:
+						return "falling_holding_bread"
+		"vault":
+			if held_item_data == []:
+				return "vault_empty"
+			else:
+				match held_item_data[Items.INDEX_ANIMATIONS]:
+					Items.animation.BREAD_ANIM:
+						return "vault_holding_bread"
+					_:
+						return "vault_empty"
+		"walk":
+			if held_item_data == []:
+				return "walk_empty"
+			else:
+				match held_item_data[Items.INDEX_ANIMATIONS]:
+					Items.animation.BREAD_ANIM:
+						return "idle_holding_bread-metarig_001"
+					Items.animation.SWORD_ANIM:
+						return "walk_holding_sword"
+					_:
+						return "idle_holding_bread-metarig_001"
 		_:
-			return "RESET"
+			return "idle_empty"
+
 
 var action_anims = [
 	"draw_sword",
@@ -279,9 +386,9 @@ func jogging_state(delta):
 		if !airborn:
 			velocity = update_velocity_floor(delta, desired_speed, la["ground_acceleration"],direction)
 			if sprinting:
-				play_anim(get_movement_anim("sprint"))
+				play_anim(get_movement_anim("sprinting"))
 			elif crouching:
-				play_anim(get_movement_anim("crouch"))
+				play_anim(get_movement_anim("idle"))
 			elif walking:
 				play_anim(get_movement_anim("walk"))
 			else:
@@ -329,6 +436,7 @@ func dash_state(delta):
 func falling_state(delta):
 	var input_dir = Input.get_vector("left", "right", "up", "down")
 	var direction = (graphics.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	play_anim(get_movement_anim("falling"))
 	if direction:
 		velocity = update_velocity_air(delta, la["jogging_speed"], la["air_acceleration"],direction)
 	end_physics_process(delta)

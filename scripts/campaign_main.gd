@@ -154,10 +154,9 @@ func change_level(level_key : String, update_persistent_data = true) -> void:
 	level = level_key
 	
 	if Global.levels[level_key][2]:
-		VoxelInformation.set_world(level_key)
-		VoxelInformation.set_active(true)
+		VoxelHandler.settup_world(level_key)
 	else:
-		VoxelInformation.set_active(false)
+		VoxelHandler.purge_world()
 	
 	
 	level_to_change_too = Global.levels[level][0]
@@ -166,7 +165,7 @@ func change_level(level_key : String, update_persistent_data = true) -> void:
 	
 	var level_texture = load(Global.levels[level][1])
 	loading_screen.set_background(level_texture)
-	
+	print("## started changing level ##")
 	#level = level_key
 	#var level_data = Global.levels[level]
 	#var level_scene = load(level_data[0]).instantiate()
@@ -405,15 +404,15 @@ var level_status:float = 0.0
 var sub_second_counter = 0.0
 func _process(delta):
 	if changing_level:
-		if !ResourceLoader.has_cached(level_to_change_too):
-			print("well thats a problem")
+		#if !ResourceLoader.has_cached(level_to_change_too):
+			#print("well thats a problem")
 		var progress = []
 		var status = ResourceLoader.load_threaded_get_status(level_to_change_too, progress)
-		print("level progress : " + str(progress[0]))
+		#print("level progress : " + str(progress[0]))
 		level_status = lerp(level_status,float(progress[0]),delta*10.0)
 		if level_status > 0.99 and progress[0] == 1:
 			level_status = 1.0
-		print("level status : " + str(level_status))
+		#print("level status : " + str(level_status))
 		loading_screen.visible = true
 		loading_screen.update_progress(level_status)
 		if ResourceLoader.THREAD_LOAD_LOADED and level_status == 1.0:#progress[0] >= 1.0:
@@ -423,6 +422,7 @@ func _process(delta):
 			set_paused(false)
 			loading_screen.visible = false
 			#return #finished loading
+			print("## finished changing level ##")
 	
 	
 	update_debug_graphics()
@@ -524,6 +524,7 @@ func set_paused(val := true):
 func save_and_quit() -> void:
 	get_tree().paused = false
 	save_game_data()
+	VoxelHandler.purge_world()
 	await get_tree().process_frame
 	get_tree().call_deferred("change_scene_to_file", "res://menus/main_menu.tscn")
 
@@ -756,6 +757,7 @@ func _on_dropped_item(data : Array, pos : Vector3, rotation : Vector3 = Vector3.
 	pass
 
 func purge_world() -> void:
+	VoxelHandler.purge_world()
 	for p in playerHandler.get_children(false):
 		p.call_deferred("queue_free")
 	for i in itemHandler.get_children(false):

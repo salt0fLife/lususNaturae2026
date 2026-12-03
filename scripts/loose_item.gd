@@ -6,6 +6,9 @@ var tool_tip : String= ""
 var stuck : bool = false
 var style : int = 0
 
+func _physics_process(delta):
+	freeze = !VoxelHandler.is_safe(global_position)
+
 func _ready():
 	freeze = stuck
 	update_collision_shape()

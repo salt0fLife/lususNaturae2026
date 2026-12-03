@@ -1,12 +1,11 @@
 [gd_scene load_steps=14 format=3 uid="uid://jxly1k4p7otb"]
 
 [ext_resource type="Script" path="res://scripts/voxel_world.gd" id="1_xybcx"]
-[ext_resource type="Texture2D" uid="uid://brkjyruvhmoqw" path="res://assets/textures/material/dirt_albedo.png" id="2_qllsl"]
+[ext_resource type="Texture2D" uid="uid://dshhwvx4ekhaa" path="res://assets/textures/material/debug_grid_texture.png" id="2_d78vk"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j4xje"]
-cull_mode = 2
 vertex_color_use_as_albedo = true
-albedo_texture = ExtResource("2_qllsl")
+albedo_texture = ExtResource("2_d78vk")
 uv1_triplanar = true
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_bg12m"]

@@ -24,7 +24,7 @@ Settings="*res://internal/Settings.gd"
 PlayerInformation="*res://internal/PlayerInformation.gd"
 Items="*res://scripts/items.gd"
 MusicHandler="*res://internal/musicHandler.gd"
-VoxelInformation="*res://internal/VoxelInformation.gd"
+VoxelHandler="*res://internal/VoxelHandler.gd"
 
 [display]
 

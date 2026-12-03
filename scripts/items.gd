@@ -101,6 +101,8 @@ enum type { #types
 	BAG,
 	USELESS,
 	EQUIPMENT,
+	VOXEL, #(can be placed)
+	
 }
 
 enum sound { #sounds

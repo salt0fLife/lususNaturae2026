@@ -57,7 +57,7 @@ const levels: Dictionary = {
 	"town_cave" : ["res://campaign/levels/town_cave.tscn","res://assets/textures/material/debug_grid_texture.png",false],
 	"starting_tunnels" : ["res://campaign/levels/starting_tunnels.tscn","res://assets/textures/material/DebuggTexture.png",false],
 	"chunk_world" : ["res://campaign/levels/chunk_world/chunk_world.tscn","res://assets/environment/foliage/old_pine/import/old_pine_lods_old_pine_color_flat.png",false],
-	"voxel_world" : ["res://campaign/levels/voxel_world.tscn","res://assets/textures/gui/backgrounds/10212026.png",true]
+	"voxel_world" : ["res://assets/environment_effects/dynamic_environment.tscn","res://assets/textures/material/debug_grid_texture.png",true]
 }
 
 var levels_persistent_data: Dictionary = {

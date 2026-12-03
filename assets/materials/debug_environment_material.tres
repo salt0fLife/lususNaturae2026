@@ -3,5 +3,6 @@
 [ext_resource type="Texture2D" uid="uid://dshhwvx4ekhaa" path="res://assets/textures/material/debug_grid_texture.png" id="1_hyn0y"]
 
 [resource]
+vertex_color_use_as_albedo = true
 albedo_texture = ExtResource("1_hyn0y")
 uv1_triplanar = true

@@ -458,6 +458,7 @@ process_mode = 1
 scale = Vector2(0.75, 0.75)
 
 [node name="inventory_manager" type="Control" parent="."]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -468,7 +469,6 @@ theme = ExtResource("13_28qhh")
 script = ExtResource("7_nuq24")
 
 [node name="inventory" type="Control" parent="inventory_manager"]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -931,20 +931,26 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.454902, 0.733333, 0.796078, 1)
 
-[node name="VBoxContainer" type="VBoxContainer" parent="inventory_manager/inventory/stats"]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="ScrollContainer" type="ScrollContainer" parent="inventory_manager/inventory/stats"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="Label" type="Label" parent="inventory_manager/inventory/stats/VBoxContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="inventory_manager/inventory/stats/ScrollContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="inventory_manager/inventory/stats/ScrollContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "statistics"
 
-[node name="label_container" type="VBoxContainer" parent="inventory_manager/inventory/stats/VBoxContainer"]
+[node name="label_container" type="VBoxContainer" parent="inventory_manager/inventory/stats/ScrollContainer/VBoxContainer"]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="inventory_manager/inventory/stats/VBoxContainer/label_container"]
+[node name="Label" type="Label" parent="inventory_manager/inventory/stats/ScrollContainer/VBoxContainer/label_container"]
 layout_mode = 2
 text = "stats info : 99.9 : average"
 

@@ -90,7 +90,7 @@ func update_inventory_graphics() -> void:
 			var item_info = Items.list[item_media[0]]
 			but.texture_normal = load(item_info[Items.INDEX_TEXTURE])
 
-@onready var stat_label_handler = $inventory/stats/VBoxContainer/label_container
+@onready var stat_label_handler = $inventory/stats/ScrollContainer/VBoxContainer/label_container
 func update_player_stat_display() -> void:
 	for old in stat_label_handler.get_children(false):
 		old.queue_free()
