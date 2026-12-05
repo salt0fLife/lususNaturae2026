@@ -2,9 +2,9 @@ extends Node
 
 var active = false
 var loaded_chunks:Array[Vector2i] =[]
-var chunk_dimensions:Vector2i = Vector2i(8,128)
+var chunk_dimensions:Vector2i = Vector2i(16,64)
 var unit_size:float = 2.0 #size of individual voxel
-var render_distance : int = 6
+var render_distance : int = 24
 var current_chunk := Vector2i.ZERO
 var t := Thread.new()
 var m := Mutex.new()

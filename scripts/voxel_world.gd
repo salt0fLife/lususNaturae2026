@@ -19,8 +19,8 @@ var threads : Array[Thread] = [
 
 
 func _ready():
-	VoxelInformation.unit_size = unit_size
-	VoxelInformation.chunk_dimensions = chunk_dimensions
+	VoxelHandler.unit_size = unit_size
+	VoxelHandler.chunk_dimensions = chunk_dimensions
 	current_chunk = get_chunk_coords(PlayerInformation.position)
 	var d = get_chunk_mesh(get_chunk_data(current_chunk),0)
 	add_chunk_to_queue(current_chunk,0)
@@ -158,7 +158,7 @@ func _process(delta):
 				#edited_chunks[old] = chunks[old][2]
 			#chunks[old][0].call_deferred("queue_free")
 			#chunks.erase(old)
-			#VoxelInformation.loaded_chunks.erase(old)
+			#VoxelHandler.loaded_chunks.erase(old)
 	chunk_deletion_queue = []
 	
 	for c in chunk_changes_queue:
@@ -174,7 +174,7 @@ func delete_chunk(coords:Vector2i) -> void:
 			edited_chunks[coords] = chunks[coords][2]
 		chunks[coords][0].call_deferred("queue_free")
 		chunks.erase(coords)
-		VoxelInformation.loaded_chunks.erase(coords)
+		VoxelHandler.loaded_chunks.erase(coords)
 
 func get_chunk_coords(pos : Vector3) -> Vector2i:
 	return Vector2i(int(pos.x / (chunk_dimensions.x*unit_size)),int(pos.z / (chunk_dimensions.x*unit_size)))
@@ -197,11 +197,11 @@ func generate_chunk_data(coords : Vector2i) -> Array[int]:
 	var z = 0
 	for i in range(0,data.size()):
 		var h = clamp(height_noise.get_noise_2d(x+coords.x*chunk_dimensions.x,z+coords.y*chunk_dimensions.x)*height_scale + 4,1,256)
-		var val = VoxelInformation.V_AIR
+		var val = VoxelHandler.V_AIR
 		if y < h*0.5:
-			val = VoxelInformation.V_STONE
+			val = VoxelHandler.V_STONE
 		elif y < h:
-			val = VoxelInformation.V_DIRT
+			val = VoxelHandler.V_DIRT
 		data[i] = val
 		
 		x += 1
@@ -308,16 +308,16 @@ func get_connected_chunk_mesh_old(data : Array[int], data2 : Array[int], data3 :
 		
 		
 		var cubeIndex = 0
-		if VoxelInformation.info[cube_corners[0]][VoxelInformation.transparent]: cubeIndex += 1
-		if VoxelInformation.info[cube_corners[1]][VoxelInformation.transparent]: cubeIndex += 2
-		if VoxelInformation.info[cube_corners[2]][VoxelInformation.transparent]: cubeIndex += 4
-		if VoxelInformation.info[cube_corners[3]][VoxelInformation.transparent]: cubeIndex += 8
-		if VoxelInformation.info[cube_corners[4]][VoxelInformation.transparent]: cubeIndex += 16
-		if VoxelInformation.info[cube_corners[5]][VoxelInformation.transparent]: cubeIndex += 32
-		if VoxelInformation.info[cube_corners[6]][VoxelInformation.transparent]: cubeIndex += 64
-		if VoxelInformation.info[cube_corners[7]][VoxelInformation.transparent]: cubeIndex += 128
+		if VoxelHandler.info[cube_corners[0]][VoxelHandler.transparent]: cubeIndex += 1
+		if VoxelHandler.info[cube_corners[1]][VoxelHandler.transparent]: cubeIndex += 2
+		if VoxelHandler.info[cube_corners[2]][VoxelHandler.transparent]: cubeIndex += 4
+		if VoxelHandler.info[cube_corners[3]][VoxelHandler.transparent]: cubeIndex += 8
+		if VoxelHandler.info[cube_corners[4]][VoxelHandler.transparent]: cubeIndex += 16
+		if VoxelHandler.info[cube_corners[5]][VoxelHandler.transparent]: cubeIndex += 32
+		if VoxelHandler.info[cube_corners[6]][VoxelHandler.transparent]: cubeIndex += 64
+		if VoxelHandler.info[cube_corners[7]][VoxelHandler.transparent]: cubeIndex += 128
 		
-		var tri = VoxelInformation.TRIANGLE_TABLE[cubeIndex]
+		var tri = VoxelHandler.TRIANGLE_TABLE[cubeIndex]
 		var pos = Vector3(x,y,z)
 		for ix in range(0,int(tri.size()/3)):
 			var i = ix*3
@@ -328,30 +328,30 @@ func get_connected_chunk_mesh_old(data : Array[int], data2 : Array[int], data3 :
 				
 				
 				#point 1
-				var e1 = VoxelInformation.EdgeVertexIndices[a]
-				var bl1 = 0.5 + VoxelInformation.info[cube_corners[e1.x]][VoxelInformation.scale]-VoxelInformation.info[cube_corners[e1.y]][VoxelInformation.scale]
+				var e1 = VoxelHandler.EdgeVertexIndices[a]
+				var bl1 = 0.5 + VoxelHandler.info[cube_corners[e1.x]][VoxelHandler.scale]-VoxelHandler.info[cube_corners[e1.y]][VoxelHandler.scale]
 				var p1 = lerp(corner_pos[e1.x],corner_pos[e1.y],bl1)
-				colors.append(VoxelInformation.info[cube_corners[e1.x]][VoxelInformation.color])
+				colors.append(VoxelHandler.info[cube_corners[e1.x]][VoxelHandler.color])
 				vertices.append(p1)
 				uvs.append(Vector2.ZERO)
 				indices.append(vert_index)
 				vert_index += 1
 				
 				#point 2
-				var e2 = VoxelInformation.EdgeVertexIndices[b]
-				var bl2 = 0.5 + VoxelInformation.info[cube_corners[e2.x]][VoxelInformation.scale]-VoxelInformation.info[cube_corners[e2.y]][VoxelInformation.scale]
+				var e2 = VoxelHandler.EdgeVertexIndices[b]
+				var bl2 = 0.5 + VoxelHandler.info[cube_corners[e2.x]][VoxelHandler.scale]-VoxelHandler.info[cube_corners[e2.y]][VoxelHandler.scale]
 				var p2 = lerp(corner_pos[e2.x],corner_pos[e2.y],bl2)
-				colors.append(VoxelInformation.info[cube_corners[e2.x]][VoxelInformation.color])
+				colors.append(VoxelHandler.info[cube_corners[e2.x]][VoxelHandler.color])
 				vertices.append(p2)
 				uvs.append(Vector2.ZERO)
 				indices.append(vert_index)
 				vert_index += 1
 				
 				#point 3
-				var e3 = VoxelInformation.EdgeVertexIndices[c]
-				var bl3 = 0.5 + VoxelInformation.info[cube_corners[e3.x]][VoxelInformation.scale]-VoxelInformation.info[cube_corners[e3.y]][VoxelInformation.scale]
+				var e3 = VoxelHandler.EdgeVertexIndices[c]
+				var bl3 = 0.5 + VoxelHandler.info[cube_corners[e3.x]][VoxelHandler.scale]-VoxelHandler.info[cube_corners[e3.y]][VoxelHandler.scale]
 				var p3 = lerp(corner_pos[e3.x],corner_pos[e3.y],bl3)
-				colors.append(VoxelInformation.info[cube_corners[e3.x]][VoxelInformation.color])
+				colors.append(VoxelHandler.info[cube_corners[e3.x]][VoxelHandler.color])
 				vertices.append(p3)
 				uvs.append(Vector2.ZERO)
 				indices.append(vert_index)
@@ -462,16 +462,16 @@ func get_connected_chunk_mesh(data : Array[int], data2 : Array[int], data3 : Arr
 		
 		var cubeIndex = 0
 		m.lock()
-		if VoxelInformation.info[cube_corners[0]][VoxelInformation.transparent]: cubeIndex += 1
-		if VoxelInformation.info[cube_corners[1]][VoxelInformation.transparent]: cubeIndex += 2
-		if VoxelInformation.info[cube_corners[2]][VoxelInformation.transparent]: cubeIndex += 4
-		if VoxelInformation.info[cube_corners[3]][VoxelInformation.transparent]: cubeIndex += 8
-		if VoxelInformation.info[cube_corners[4]][VoxelInformation.transparent]: cubeIndex += 16
-		if VoxelInformation.info[cube_corners[5]][VoxelInformation.transparent]: cubeIndex += 32
-		if VoxelInformation.info[cube_corners[6]][VoxelInformation.transparent]: cubeIndex += 64
-		if VoxelInformation.info[cube_corners[7]][VoxelInformation.transparent]: cubeIndex += 128
+		if VoxelHandler.info[cube_corners[0]][VoxelHandler.transparent]: cubeIndex += 1
+		if VoxelHandler.info[cube_corners[1]][VoxelHandler.transparent]: cubeIndex += 2
+		if VoxelHandler.info[cube_corners[2]][VoxelHandler.transparent]: cubeIndex += 4
+		if VoxelHandler.info[cube_corners[3]][VoxelHandler.transparent]: cubeIndex += 8
+		if VoxelHandler.info[cube_corners[4]][VoxelHandler.transparent]: cubeIndex += 16
+		if VoxelHandler.info[cube_corners[5]][VoxelHandler.transparent]: cubeIndex += 32
+		if VoxelHandler.info[cube_corners[6]][VoxelHandler.transparent]: cubeIndex += 64
+		if VoxelHandler.info[cube_corners[7]][VoxelHandler.transparent]: cubeIndex += 128
 		
-		var tri = VoxelInformation.TRIANGLE_TABLE[cubeIndex]
+		var tri = VoxelHandler.TRIANGLE_TABLE[cubeIndex]
 		m.unlock()
 		for ix in range(0,int(tri.size()/3)):
 			var i = ix*3
@@ -482,28 +482,28 @@ func get_connected_chunk_mesh(data : Array[int], data2 : Array[int], data3 : Arr
 				
 				m.lock()
 				#point 1
-				var e1 = VoxelInformation.EdgeVertexIndices[a]
-				var bl1 = 0.5 + VoxelInformation.info[cube_corners[e1.x]][VoxelInformation.scale]-VoxelInformation.info[cube_corners[e1.y]][VoxelInformation.scale]
+				var e1 = VoxelHandler.EdgeVertexIndices[a]
+				var bl1 = 0.5 + VoxelHandler.info[cube_corners[e1.x]][VoxelHandler.scale]-VoxelHandler.info[cube_corners[e1.y]][VoxelHandler.scale]
 				var p1 = lerp(corner_pos[e1.x],corner_pos[e1.y],bl1)
-				var col1 = VoxelInformation.info[cube_corners[e1.x]][VoxelInformation.color]
-				if cube_corners[e1.x] == VoxelInformation.V_AIR:
-					col1 = VoxelInformation.info[cube_corners[e1.y]][VoxelInformation.color]
+				var col1 = VoxelHandler.info[cube_corners[e1.x]][VoxelHandler.color]
+				if cube_corners[e1.x] == VoxelHandler.V_AIR:
+					col1 = VoxelHandler.info[cube_corners[e1.y]][VoxelHandler.color]
 				
 				#point 2
-				var e2 = VoxelInformation.EdgeVertexIndices[b]
-				var bl2 = 0.5 + VoxelInformation.info[cube_corners[e2.x]][VoxelInformation.scale]-VoxelInformation.info[cube_corners[e2.y]][VoxelInformation.scale]
+				var e2 = VoxelHandler.EdgeVertexIndices[b]
+				var bl2 = 0.5 + VoxelHandler.info[cube_corners[e2.x]][VoxelHandler.scale]-VoxelHandler.info[cube_corners[e2.y]][VoxelHandler.scale]
 				var p2 = lerp(corner_pos[e2.x],corner_pos[e2.y],bl2)
-				var col2 = VoxelInformation.info[cube_corners[e2.x]][VoxelInformation.color]
-				if cube_corners[e2.x] == VoxelInformation.V_AIR:
-					col2 = VoxelInformation.info[cube_corners[e2.y]][VoxelInformation.color]
+				var col2 = VoxelHandler.info[cube_corners[e2.x]][VoxelHandler.color]
+				if cube_corners[e2.x] == VoxelHandler.V_AIR:
+					col2 = VoxelHandler.info[cube_corners[e2.y]][VoxelHandler.color]
 				
 				#point 3
-				var e3 = VoxelInformation.EdgeVertexIndices[c]
-				var bl3 = 0.5 + VoxelInformation.info[cube_corners[e3.x]][VoxelInformation.scale]-VoxelInformation.info[cube_corners[e3.y]][VoxelInformation.scale]
+				var e3 = VoxelHandler.EdgeVertexIndices[c]
+				var bl3 = 0.5 + VoxelHandler.info[cube_corners[e3.x]][VoxelHandler.scale]-VoxelHandler.info[cube_corners[e3.y]][VoxelHandler.scale]
 				var p3 = lerp(corner_pos[e3.x],corner_pos[e3.y],bl3)
-				var col3 = VoxelInformation.info[cube_corners[e3.x]][VoxelInformation.color]
-				if cube_corners[e3.x] == VoxelInformation.V_AIR:
-					col3 = VoxelInformation.info[cube_corners[e3.y]][VoxelInformation.color]
+				var col3 = VoxelHandler.info[cube_corners[e3.x]][VoxelHandler.color]
+				if cube_corners[e3.x] == VoxelHandler.V_AIR:
+					col3 = VoxelHandler.info[cube_corners[e3.y]][VoxelHandler.color]
 				
 				m.unlock()
 				
@@ -641,16 +641,16 @@ func get_chunk_mesh(data : Array[int], lod : int) -> Mesh:
 			
 			
 			var cubeIndex = 0
-			if VoxelInformation.info[cube_corners[0]][VoxelInformation.transparent]: cubeIndex += 1
-			if VoxelInformation.info[cube_corners[1]][VoxelInformation.transparent]: cubeIndex += 2
-			if VoxelInformation.info[cube_corners[2]][VoxelInformation.transparent]: cubeIndex += 4
-			if VoxelInformation.info[cube_corners[3]][VoxelInformation.transparent]: cubeIndex += 8
-			if VoxelInformation.info[cube_corners[4]][VoxelInformation.transparent]: cubeIndex += 16
-			if VoxelInformation.info[cube_corners[5]][VoxelInformation.transparent]: cubeIndex += 32
-			if VoxelInformation.info[cube_corners[6]][VoxelInformation.transparent]: cubeIndex += 64
-			if VoxelInformation.info[cube_corners[7]][VoxelInformation.transparent]: cubeIndex += 128
+			if VoxelHandler.info[cube_corners[0]][VoxelHandler.transparent]: cubeIndex += 1
+			if VoxelHandler.info[cube_corners[1]][VoxelHandler.transparent]: cubeIndex += 2
+			if VoxelHandler.info[cube_corners[2]][VoxelHandler.transparent]: cubeIndex += 4
+			if VoxelHandler.info[cube_corners[3]][VoxelHandler.transparent]: cubeIndex += 8
+			if VoxelHandler.info[cube_corners[4]][VoxelHandler.transparent]: cubeIndex += 16
+			if VoxelHandler.info[cube_corners[5]][VoxelHandler.transparent]: cubeIndex += 32
+			if VoxelHandler.info[cube_corners[6]][VoxelHandler.transparent]: cubeIndex += 64
+			if VoxelHandler.info[cube_corners[7]][VoxelHandler.transparent]: cubeIndex += 128
 			
-			var tri = VoxelInformation.TRIANGLE_TABLE[cubeIndex]
+			var tri = VoxelHandler.TRIANGLE_TABLE[cubeIndex]
 			var pos = Vector3(x,y,z)
 			for ix in range(0,int(tri.size()/3)):
 				var i = ix*3
@@ -661,30 +661,30 @@ func get_chunk_mesh(data : Array[int], lod : int) -> Mesh:
 					
 					
 					#point 1
-					var e1 = VoxelInformation.EdgeVertexIndices[a]
-					var bl1 = 0.5 + VoxelInformation.info[cube_corners[e1.x]][VoxelInformation.scale]-VoxelInformation.info[cube_corners[e1.y]][VoxelInformation.scale]
+					var e1 = VoxelHandler.EdgeVertexIndices[a]
+					var bl1 = 0.5 + VoxelHandler.info[cube_corners[e1.x]][VoxelHandler.scale]-VoxelHandler.info[cube_corners[e1.y]][VoxelHandler.scale]
 					var p1 = lerp(corner_pos[e1.x],corner_pos[e1.y],bl1)
-					colors.append(VoxelInformation.info[cube_corners[e1.x]][VoxelInformation.color])
+					colors.append(VoxelHandler.info[cube_corners[e1.x]][VoxelHandler.color])
 					vertices.append(p1)
 					uvs.append(Vector2.ZERO)
 					indices.append(vert_index)
 					vert_index += 1
 					
 					#point 2
-					var e2 = VoxelInformation.EdgeVertexIndices[b]
-					var bl2 = 0.5 + VoxelInformation.info[cube_corners[e2.x]][VoxelInformation.scale]-VoxelInformation.info[cube_corners[e2.y]][VoxelInformation.scale]
+					var e2 = VoxelHandler.EdgeVertexIndices[b]
+					var bl2 = 0.5 + VoxelHandler.info[cube_corners[e2.x]][VoxelHandler.scale]-VoxelHandler.info[cube_corners[e2.y]][VoxelHandler.scale]
 					var p2 = lerp(corner_pos[e2.x],corner_pos[e2.y],bl2)
-					colors.append(VoxelInformation.info[cube_corners[e2.x]][VoxelInformation.color])
+					colors.append(VoxelHandler.info[cube_corners[e2.x]][VoxelHandler.color])
 					vertices.append(p2)
 					uvs.append(Vector2.ZERO)
 					indices.append(vert_index)
 					vert_index += 1
 					
 					#point 3
-					var e3 = VoxelInformation.EdgeVertexIndices[c]
-					var bl3 = 0.5 + VoxelInformation.info[cube_corners[e3.x]][VoxelInformation.scale]-VoxelInformation.info[cube_corners[e3.y]][VoxelInformation.scale]
+					var e3 = VoxelHandler.EdgeVertexIndices[c]
+					var bl3 = 0.5 + VoxelHandler.info[cube_corners[e3.x]][VoxelHandler.scale]-VoxelHandler.info[cube_corners[e3.y]][VoxelHandler.scale]
 					var p3 = lerp(corner_pos[e3.x],corner_pos[e3.y],bl3)
-					colors.append(VoxelInformation.info[cube_corners[e3.x]][VoxelInformation.color])
+					colors.append(VoxelHandler.info[cube_corners[e3.x]][VoxelHandler.color])
 					vertices.append(p3)
 					uvs.append(Vector2.ZERO)
 					indices.append(vert_index)
@@ -765,20 +765,20 @@ func get_chunk_mesh(data : Array[int], lod : int) -> Mesh:
 				#
 				#
 				#var cubeIndex = 0
-				#if VoxelInformation.info[cube_corners[0]][VoxelInformation.transparent]: cubeIndex += 1
-				#if VoxelInformation.info[cube_corners[1]][VoxelInformation.transparent]: cubeIndex += 2
-				#if VoxelInformation.info[cube_corners[2]][VoxelInformation.transparent]: cubeIndex += 4
-				#if VoxelInformation.info[cube_corners[3]][VoxelInformation.transparent]: cubeIndex += 8
-				#if VoxelInformation.info[cube_corners[4]][VoxelInformation.transparent]: cubeIndex += 16
-				#if VoxelInformation.info[cube_corners[5]][VoxelInformation.transparent]: cubeIndex += 32
-				#if VoxelInformation.info[cube_corners[6]][VoxelInformation.transparent]: cubeIndex += 64
-				#if VoxelInformation.info[cube_corners[7]][VoxelInformation.transparent]: cubeIndex += 128
+				#if VoxelHandler.info[cube_corners[0]][VoxelHandler.transparent]: cubeIndex += 1
+				#if VoxelHandler.info[cube_corners[1]][VoxelHandler.transparent]: cubeIndex += 2
+				#if VoxelHandler.info[cube_corners[2]][VoxelHandler.transparent]: cubeIndex += 4
+				#if VoxelHandler.info[cube_corners[3]][VoxelHandler.transparent]: cubeIndex += 8
+				#if VoxelHandler.info[cube_corners[4]][VoxelHandler.transparent]: cubeIndex += 16
+				#if VoxelHandler.info[cube_corners[5]][VoxelHandler.transparent]: cubeIndex += 32
+				#if VoxelHandler.info[cube_corners[6]][VoxelHandler.transparent]: cubeIndex += 64
+				#if VoxelHandler.info[cube_corners[7]][VoxelHandler.transparent]: cubeIndex += 128
 				#
-				#var tri = VoxelInformation.TRIANGLE_TABLE[cubeIndex]
+				#var tri = VoxelHandler.TRIANGLE_TABLE[cubeIndex]
 				#var pos = Vector3(x,y,z)
 				##for i in tri:
 					##if i != -1:
-						##var e = VoxelInformation.EdgeVertexIndices[i]
+						##var e = VoxelHandler.EdgeVertexIndices[i]
 						##var p = lerp(corner_pos[e.x],corner_pos[e.y],0.5)
 						##vertices.append(p)
 						##uvs.append(Vector2.ZERO)
@@ -794,9 +794,9 @@ func get_chunk_mesh(data : Array[int], lod : int) -> Mesh:
 						#
 						#
 						##point 1
-						#var e1 = VoxelInformation.EdgeVertexIndices[a]
+						#var e1 = VoxelHandler.EdgeVertexIndices[a]
 						#
-						#var bl1 = 0.5 + VoxelInformation.info[cube_corners[e1.x]][VoxelInformation.scale]-VoxelInformation.info[cube_corners[e1.y]][VoxelInformation.scale]
+						#var bl1 = 0.5 + VoxelHandler.info[cube_corners[e1.x]][VoxelHandler.scale]-VoxelHandler.info[cube_corners[e1.y]][VoxelHandler.scale]
 						#
 						#var p1 = lerp(corner_pos[e1.x],corner_pos[e1.y],bl1)
 						#vertices.append(p1)
@@ -805,8 +805,8 @@ func get_chunk_mesh(data : Array[int], lod : int) -> Mesh:
 						#vert_index += 1
 						#
 						##point 2
-						#var e2 = VoxelInformation.EdgeVertexIndices[b]
-						#var bl2 = 0.5 + VoxelInformation.info[cube_corners[e2.x]][VoxelInformation.scale]-VoxelInformation.info[cube_corners[e2.y]][VoxelInformation.scale]
+						#var e2 = VoxelHandler.EdgeVertexIndices[b]
+						#var bl2 = 0.5 + VoxelHandler.info[cube_corners[e2.x]][VoxelHandler.scale]-VoxelHandler.info[cube_corners[e2.y]][VoxelHandler.scale]
 						#var p2 = lerp(corner_pos[e2.x],corner_pos[e2.y],bl2)
 						#vertices.append(p2)
 						#uvs.append(Vector2.ZERO)
@@ -814,8 +814,8 @@ func get_chunk_mesh(data : Array[int], lod : int) -> Mesh:
 						#vert_index += 1
 						#
 						##point 3
-						#var e3 = VoxelInformation.EdgeVertexIndices[c]
-						#var bl3 = 0.5 + VoxelInformation.info[cube_corners[e3.x]][VoxelInformation.scale]-VoxelInformation.info[cube_corners[e3.y]][VoxelInformation.scale]
+						#var e3 = VoxelHandler.EdgeVertexIndices[c]
+						#var bl3 = 0.5 + VoxelHandler.info[cube_corners[e3.x]][VoxelHandler.scale]-VoxelHandler.info[cube_corners[e3.y]][VoxelHandler.scale]
 						#var p3 = lerp(corner_pos[e3.x],corner_pos[e3.y],bl3)
 						#vertices.append(p3)
 						#uvs.append(Vector2.ZERO)
@@ -867,7 +867,7 @@ func instance_chunk(coords : Vector2i, lod : int, m : Mesh, data : Array[int], e
 	if chunks.has(coords):
 		chunks[coords][0].call_deferred("queue_free")
 	chunks[coords] = [n,lod,data,edited] #finalize
-	VoxelInformation.loaded_chunks.append(coords)
+	VoxelHandler.loaded_chunks.append(coords)
 
 
 ##interaction

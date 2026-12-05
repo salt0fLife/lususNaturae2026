@@ -1,0 +1,120 @@
+[gd_scene load_steps=9 format=3 uid="uid://f7vqf68ydgye"]
+
+[ext_resource type="Script" path="res://scripts/character_p.gd" id="1_un36a"]
+[ext_resource type="PackedScene" uid="uid://d1u5k0l34avbg" path="res://assets/characters/kavaj/kavaj_basic.glb" id="2_4x0bj"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_mxbhb"]
+size = Vector3(0.225, 0.31, 0.115)
+
+[sub_resource type="BoxMesh" id="BoxMesh_b678m"]
+size = Vector3(0.095, 0.315, 0.105)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ytfam"]
+size = Vector3(0.095, 0.345, 0.105)
+
+[sub_resource type="SphereMesh" id="SphereMesh_bi1cp"]
+radius = 0.115
+height = 0.23
+
+[sub_resource type="BoxMesh" id="BoxMesh_au4j7"]
+size = Vector3(0.125, 0.03, 0.105)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ga2os"]
+size = Vector3(0.08, 0.27, 0.085)
+
+[node name="character_p" type="Node3D"]
+script = ExtResource("1_un36a")
+animation_state = "walk"
+walk_tilt = 0.16
+eye_lids = Vector2(1.05, 0.32)
+stride_mult = 1.2
+
+[node name="kavaj_basic" parent="." instance=ExtResource("2_4x0bj")]
+visible = false
+
+[node name="Skeleton3D" parent="kavaj_basic/metarig" index="0"]
+bones/0/position = Vector3(0.00492447, 0, 0)
+bones/4/position = Vector3(0.00351155, 0, 0)
+bones/4/rotation = Quaternion(0, 0, 0, 1)
+bones/47/rotation = Quaternion(-0.0299941, 0, 0, 0.99955)
+
+[node name="root" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.885305, 0)
+
+[node name="chestBase" type="Node3D" parent="root"]
+transform = Transform3D(0.998753, -0.00836064, -0.0492343, 0, 0.985887, -0.167417, 0.0499391, 0.167208, 0.984657, 0.0015556, -0.0572488, 0.00199359)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="root/chestBase"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0345564, 0)
+mesh = SubResource("BoxMesh_mxbhb")
+
+[node name="hip_L" type="Node3D" parent="root/chestBase"]
+transform = Transform3D(0.998267, -0.0479172, 0.0341524, 0.00786375, 0.683836, 0.729594, -0.0583147, -0.728061, 0.683028, 0.075, -0.258001, -0.001)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="root/chestBase/hip_L"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.150853, 0)
+mesh = SubResource("BoxMesh_b678m")
+
+[node name="knee_L" type="Node3D" parent="root/chestBase/hip_L"]
+transform = Transform3D(1, 0, 0, 0, 0.941639, -0.336623, 0, 0.336623, 0.941639, 0, -0.340676, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="root/chestBase/hip_L/knee_L"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.150853, 0)
+mesh = SubResource("BoxMesh_ytfam")
+
+[node name="hip_R" type="Node3D" parent="root/chestBase"]
+transform = Transform3D(0.998912, 0.00509872, 0.0463524, 0.012531, 0.928093, -0.372137, -0.0449168, 0.372313, 0.92702, -0.075, -0.255999, -0.001)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="root/chestBase/hip_R"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.150853, 0)
+mesh = SubResource("BoxMesh_b678m")
+
+[node name="knee_R" type="Node3D" parent="root/chestBase/hip_R"]
+transform = Transform3D(1, 0, 0, 0, 0.931544, -0.363627, 0, 0.363627, 0.931544, -0.00125968, -0.340676, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="root/chestBase/hip_R/knee_R"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.150853, 0)
+mesh = SubResource("BoxMesh_ytfam")
+
+[node name="neck" type="Node3D" parent="root/chestBase"]
+transform = Transform3D(0.998774, -0.00615049, 0.0491065, 0, 0.992248, 0.124277, -0.0494902, -0.124125, 0.991032, 0, 0.155141, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="root/chestBase/neck"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.128406, 0)
+mesh = SubResource("SphereMesh_bi1cp")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="root/chestBase/neck"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.115, 0.065)
+mesh = SubResource("BoxMesh_au4j7")
+
+[node name="shoulder_L" type="Node3D" parent="root/chestBase"]
+transform = Transform3D(0.997189, -0.0749297, 0, 0.0724124, 0.963688, -0.257026, 0.0192588, 0.256303, 0.966405, 0.116405, 0.1364, 0)
+
+[node name="elbow_L" type="Node3D" parent="root/chestBase/shoulder_L"]
+transform = Transform3D(1, 0, 0, 0, 0.980151, 0.198251, 0, -0.198251, 0.980151, 0.0445539, -0.278588, 0)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="root/chestBase/shoulder_L/elbow_L"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.134615, 0)
+mesh = SubResource("BoxMesh_ga2os")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="root/chestBase/shoulder_L"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0445539, -0.134615, 0)
+mesh = SubResource("BoxMesh_ga2os")
+
+[node name="shoulder_R" type="Node3D" parent="root/chestBase"]
+transform = Transform3D(0.997189, 0.0749297, 0, -0.0727882, 0.968689, 0.237368, 0.017786, -0.236701, 0.971419, -0.122255, 0.1356, 0)
+
+[node name="elbow_R" type="Node3D" parent="root/chestBase/shoulder_R"]
+transform = Transform3D(1, 0, 0, 0, 0.838284, 0.545234, 0, -0.545234, 0.838284, -0.038914, -0.278588, 0)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="root/chestBase/shoulder_R/elbow_R"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.134615, 0)
+mesh = SubResource("BoxMesh_ga2os")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="root/chestBase/shoulder_R"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.038914, -0.134615, 0)
+mesh = SubResource("BoxMesh_ga2os")
+
+[editable path="kavaj_basic"]

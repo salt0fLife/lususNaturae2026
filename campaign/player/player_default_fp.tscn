@@ -485,7 +485,7 @@ bones/46/rotation = Quaternion(0.142502, 0.0232991, 0.0877927, 0.985618)
 bones/48/rotation = Quaternion(5.61945e-05, -4.84708e-08, 0.0416376, 0.999133)
 
 [node name="BoneAttachment3D" type="BoneAttachment3D" parent="graphics/camera_handler/hands/fp_hands_wip/metarig_001/Skeleton3D" index="7"]
-transform = Transform3D(0.897868, 0.297316, -0.32471, 0.388889, -0.881336, 0.268349, -0.206395, -0.367218, -0.906947, 0.419194, -0.648766, -0.0703607)
+transform = Transform3D(0.897867, 0.297317, -0.324711, 0.388889, -0.881336, 0.268348, -0.206395, -0.367218, -0.906947, 0.419194, -0.648765, -0.0703604)
 bone_name = "held_item"
 bone_idx = 48
 

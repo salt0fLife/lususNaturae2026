@@ -458,7 +458,6 @@ process_mode = 1
 scale = Vector2(0.75, 0.75)
 
 [node name="inventory_manager" type="Control" parent="."]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -469,6 +468,7 @@ theme = ExtResource("13_28qhh")
 script = ExtResource("7_nuq24")
 
 [node name="inventory" type="Control" parent="inventory_manager"]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
