@@ -1,11 +1,13 @@
 extends CharacterBody3D
 @onready var graphics = $graphics
 @onready var cameraHandler = $graphics/camera_handler
+@onready var camera = $graphics/camera_handler/senses_camera
 @onready var interaction_sightline = $graphics/camera_handler/interaction_sightline
 @onready var weapon_handler = $graphics/camera_handler/weapon_handler
 @onready var held_item_handler = $graphics/camera_handler/hands/fp_hands_wip/metarig_001/Skeleton3D/BoneAttachment3D/Node3D#$graphics/camera_handler/inEngineHands/right/item_handler
 @onready var anim = $graphics/camera_handler/hands/fp_hands_wip/AnimationPlayer#$graphics/AnimationPlayer
 @onready var action_anim = $graphics/action_player
+@onready var thirdPerson = $graphics/third_person
 
 @export var mouse_sensitivity:float = 2.5
 
@@ -49,17 +51,6 @@ func _ready():
 	PlayerInformation.set_blood(PlayerInformation.blood)
 	PlayerInformation.set_health(PlayerInformation.health)
 
-func update_attributes() -> void:
-	la = PlayerInformation.attributes #calculate attributes in playerinfo now
-	#for k in PlayerInformation.attributes.keys():
-		#var val = PlayerInformation.attributes[k]
-		#if PlayerInformation.upgrades.has(k):
-			#match typeof(val):
-				#TYPE_BOOL:val = PlayerInformation.upgrades[k]
-				#TYPE_FLOAT:val += PlayerInformation.upgrades[k]
-				#TYPE_INT:val += PlayerInformation.upgrades[k]
-				#_:val = PlayerInformation.upgrades[k]
-		#la[k] = val
 
 func update_held_item_graphics() -> void:
 	for old in held_item_handler.get_children(false):
@@ -117,37 +108,19 @@ func release_held_item(special:bool = false) -> void:
 		return
 	pass
 
-func play_anim(key:StringName, interrupting:bool = false, blend_time:float = 0.1) -> bool:
-	if anim.current_animation == key:
-		return false #already playing
-	if action_anims.has(anim.current_animation) and !interrupting:
-		return false #cant interrupt action
-	if action_anim.has_animation(key):
-		action_anim.play(key)
-	else:
-		action_anim.play("RESET")
-	if anim.has_animation(key):
-		anim.play(key,blend_time)
-	return true #can play the anim
-	
-#end connections
-
 var sprint_held_timer = 0.0
 func _input(event):
 	if event is InputEventMouseMotion and !Global.in_game_mouse:
 		var TempRotation = rotation.x - event.relative.y /1000 * mouse_sensitivity
 		cameraHandler.rotation.x += TempRotation
 		cameraHandler.rotation.x = clamp(cameraHandler.rotation.x, -1.5, 1.5) #formerly -1.25,1.5
-		#graphics.rotation.y -= event.relative.x /1000 * mouse_sensitivity
-		#if graphics.rotation.y > PI*64.0:
-			#graphics.rotation.y -= PI*64.0
-		#elif graphics.rotation.y < -PI*64.0:
-			#graphics.rotation.y += PI*64.0
 		graphics.rotation.y -= event.relative.x /1000 * mouse_sensitivity
 		if graphics.rotation.y > PI*64.0:
 			graphics.rotation.y -= PI*64.0
 		elif graphics.rotation.y < -PI*64.0:
 			graphics.rotation.y += PI*64.0
+		thirdPerson.rotation.y += event.relative.x /1000 * mouse_sensitivity
+		thirdPerson.rotation.y = clamp(thirdPerson.rotation.y,-PI*0.5,PI*0.5)
 	if Input.is_action_just_pressed("sprint"):
 		sprint_held_timer = 0.0
 		sprinting = true
@@ -163,6 +136,11 @@ func _input(event):
 		crouching = false
 	if Input.is_action_just_pressed("walk"):
 		walking = !walking #toggle
+	if Input.is_action_just_pressed("change_perspective"):
+		var val = current_perspective + 1
+		if val > 2:
+			val = 0
+		set_perspective(val)
 	
 
 func initiate_dash():
@@ -367,6 +345,7 @@ func set_state(val : StringName) -> void:
 
 ##start states
 
+@export var desire_speed = 1.0
 func jogging_state(delta):
 	var input_dir = Input.get_vector("left", "right", "up", "down")
 	var direction = (graphics.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
@@ -375,7 +354,7 @@ func jogging_state(delta):
 	if direction:
 		#graphics.rotation.y = lerp_angle(graphics.rotation.y,camera_base.rotation.y,delta*16.0)
 		
-		var desired_speed:float = la["jogging_speed"]
+		var desired_speed:float = desire_speed#la["jogging_speed"]
 		if sprinting:
 			desired_speed = la["sprinting_speed"]
 		elif crouching:
@@ -385,13 +364,35 @@ func jogging_state(delta):
 		
 		if !airborn:
 			velocity = update_velocity_floor(delta, desired_speed, la["ground_acceleration"],direction)
+			
+			var dir_rot = atan2(input_dir.x,input_dir.y)
+			var look_dir = -Vector2(thirdPerson.rotation.y,cameraHandler.rotation.x) * 0.6306202 #roughly equals 1/(PI*2.0)
+			if abs(dir_rot) < PI*0.5:
+				if dir_rot < 0.0:
+					dir_rot += PI*0.5
+				elif dir_rot > 0.0:
+					dir_rot -= PI*0.5
+				dir_rot = -dir_rot
+				thirdPerson.rotation.y = lerp_angle(thirdPerson.rotation.y,dir_rot,delta*8.0)
+				set_third_person_anim("walk_back_empty",look_dir)
+				pass
+			else:
+				if dir_rot > 0.0:
+					dir_rot -= PI
+				else:
+					dir_rot += PI
+				thirdPerson.rotation.y = lerp_angle(thirdPerson.rotation.y,dir_rot,delta*8.0)
+				pass
+			
 			if sprinting:
 				play_anim(get_movement_anim("sprinting"))
+				set_third_person_anim("run_empty",look_dir)
 			elif crouching:
 				play_anim(get_movement_anim("idle"))
 			elif walking:
 				play_anim(get_movement_anim("walk"))
 			else:
+				set_third_person_anim("walk_empty",look_dir)
 				play_anim(get_movement_anim("jog"))
 		else:
 			velocity = update_velocity_air(delta, desired_speed, la["air_acceleration"],direction)
@@ -406,6 +407,8 @@ func idle_state(delta):
 	if direction:
 		set_state("jogging_state")
 	play_anim(get_movement_anim("idle"))
+	var look_dir = -Vector2(thirdPerson.rotation.y,cameraHandler.rotation.x) * 0.6306202
+	set_third_person_anim("idle_empty",look_dir)
 	if is_on_floor():
 		var s_v = velocity*la["ground_acceleration"]*la["ground_friction"]
 		s_v = s_v.normalized() * clamp(s_v.length(),0.0,la["max_friction_decceleration"])
@@ -706,5 +709,62 @@ func get_percent_of_max_health(val:float) -> int:
 	var p = val*0.01
 	return int(clamp(la["max_health"]*p,1.0,9999.9))
 
+
+
+##graphics and animations
+func play_anim(key:StringName, interrupting:bool = false, blend_time:float = 0.1) -> bool:
+	if anim.current_animation == key:
+		return false #already playing
+	if action_anims.has(anim.current_animation) and !interrupting:
+		return false #cant interrupt action
+	if action_anim.has_animation(key):
+		action_anim.play(key)
+	else:
+		action_anim.play("RESET")
+	if anim.has_animation(key):
+		anim.play(key,blend_time)
+	return true #can play the anim
+
+var char
+func set_third_person_anim(key:StringName, look_dir:Vector2 = Vector2.ZERO) -> void:
+	if char == null:
+		if thirdPerson.get_child_count(false) > 0:
+			char = thirdPerson.get_child(0)
+		else:return
+	char.look_dir = look_dir
+	char.current_animation = key
+
+var current_perspective = 0
+func set_perspective(val : int) -> void:
+	if val == current_perspective:return
+	current_perspective = val
+	match current_perspective:
+		0:
+			thirdPerson.visible = false
+			cameraHandler.visible = true
+			graphics.desired_camera_rot = Vector3.ZERO
+			graphics.desired_camera_pos = Vector3.ZERO
+		1:
+			thirdPerson.visible = true
+			cameraHandler.visible = false
+			graphics.desired_camera_rot = Vector3.ZERO
+			graphics.desired_camera_pos = Vector3(0.0,0.0,2.0)
+		2:
+			thirdPerson.visible = true
+			cameraHandler.visible = false
+			graphics.desired_camera_rot = Vector3(0.0,PI,0.0)
+			graphics.desired_camera_pos = Vector3(0.0,0.0,-2.0)
+	pass
+
+func update_attributes() -> void:
+	la = PlayerInformation.attributes #calculate attributes in playerinfo now
+	if char == null:
+		if thirdPerson.get_child_count(false) > 0:
+			char = thirdPerson.get_child(0)
+	else:
+		char.update_equipment_graphics(PlayerInformation.get_equipment())
+
+
+##end graphics and anim
 
 

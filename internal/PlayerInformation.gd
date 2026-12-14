@@ -164,8 +164,9 @@ var always_show_attributes = [
 
 func recalculate_attributes() -> void:
 	attributes = default_attributes.duplicate()
-	for i in range(0,inventory.size()):
-		var item_media = inventory[i]
+	var equipment = get_equipment()
+	for i in range(0,equipment.size()):
+		var item_media = equipment[i]
 		if !item_media.is_empty():
 			var item_info = Items.list[item_media[0]]
 			if item_info[Items.INDEX_TYPE] == Items.type.EQUIPMENT:
@@ -329,6 +330,9 @@ var defaulted_inventory: Array = [ #the items empty slots default too
 	[], #trousers
 	[], #boots
 ]
+
+func get_equipment() -> Array:
+	return inventory.slice(5)
 
 func load_inventory(new_inventory : Array) -> void: #so i can do stuffs :D
 	print("#LOADED INVENTORY#")

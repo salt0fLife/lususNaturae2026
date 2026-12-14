@@ -42,42 +42,42 @@ bones/47/rotation = Quaternion(-0.0299941, 0, 0, 0.99955)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.885305, 0)
 
 [node name="chestBase" type="Node3D" parent="root"]
-transform = Transform3D(0.998753, -0.00836064, -0.0492343, 0, 0.985887, -0.167417, 0.0499391, 0.167208, 0.984657, 0.0015556, -0.0572488, 0.00199359)
+transform = Transform3D(0.999853, -0.00303113, -0.0169273, 0, 0.984344, -0.176264, 0.0171966, 0.176237, 0.984198, 0.0015556, -0.0321223, -0.0015268)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="root/chestBase"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0345564, 0)
 mesh = SubResource("BoxMesh_mxbhb")
 
 [node name="hip_L" type="Node3D" parent="root/chestBase"]
-transform = Transform3D(0.998267, -0.0479172, 0.0341524, 0.00786375, 0.683836, 0.729594, -0.0583147, -0.728061, 0.683028, 0.075, -0.258001, -0.001)
+transform = Transform3D(0.998945, -0.0431813, 0.0156055, 0.0326392, 0.90689, 0.420103, -0.032293, -0.41915, 0.907343, 0.075, -0.233525, -0.001)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="root/chestBase/hip_L"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.150853, 0)
 mesh = SubResource("BoxMesh_b678m")
 
 [node name="knee_L" type="Node3D" parent="root/chestBase/hip_L"]
-transform = Transform3D(1, 0, 0, 0, 0.941639, -0.336623, 0, 0.336623, 0.941639, 0, -0.340676, 0)
+transform = Transform3D(1, 0, 0, 0, 0.767554, -0.640983, 0, 0.640983, 0.767554, 0, -0.340676, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="root/chestBase/hip_L/knee_L"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.150853, 0)
 mesh = SubResource("BoxMesh_ytfam")
 
 [node name="hip_R" type="Node3D" parent="root/chestBase"]
-transform = Transform3D(0.998912, 0.00509872, 0.0463524, 0.012531, 0.928093, -0.372137, -0.0449168, 0.372313, 0.92702, -0.075, -0.255999, -0.001)
+transform = Transform3D(0.999796, 0.0106149, 0.0171929, -0.0109721, 0.999723, 0.0208185, -0.0169671, -0.0210029, 0.999636, -0.075, -0.280475, -0.001)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="root/chestBase/hip_R"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.150853, 0)
 mesh = SubResource("BoxMesh_b678m")
 
 [node name="knee_R" type="Node3D" parent="root/chestBase/hip_R"]
-transform = Transform3D(1, 0, 0, 0, 0.931544, -0.363627, 0, 0.363627, 0.931544, -0.00125968, -0.340676, 0)
+transform = Transform3D(1, 0, 0, 0, 0.999805, -0.0197062, 0, 0.0197062, 0.999805, -0.00125968, -0.340676, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="root/chestBase/hip_R/knee_R"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.150853, 0)
 mesh = SubResource("BoxMesh_ytfam")
 
 [node name="neck" type="Node3D" parent="root/chestBase"]
-transform = Transform3D(0.998774, -0.00615049, 0.0491065, 0, 0.992248, 0.124277, -0.0494902, -0.124125, 0.991032, 0, 0.155141, 0)
+transform = Transform3D(0.999762, -0.00324404, 0.0215542, 0, 0.988863, 0.14883, -0.0217969, -0.148795, 0.988628, 0, 0.155141, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="root/chestBase/neck"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.128406, 0)
@@ -88,10 +88,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.115, 0.065)
 mesh = SubResource("BoxMesh_au4j7")
 
 [node name="shoulder_L" type="Node3D" parent="root/chestBase"]
-transform = Transform3D(0.997189, -0.0749297, 0, 0.0724124, 0.963688, -0.257026, 0.0192588, 0.256303, 0.966405, 0.116405, 0.1364, 0)
+transform = Transform3D(0.997189, -0.0749297, 0, 0.0746153, 0.993005, -0.0915122, 0.00685698, 0.0912549, 0.995804, 0.116405, 0.12661, 0)
 
 [node name="elbow_L" type="Node3D" parent="root/chestBase/shoulder_L"]
-transform = Transform3D(1, 0, 0, 0, 0.980151, 0.198251, 0, -0.198251, 0.980151, 0.0445539, -0.278588, 0)
+transform = Transform3D(1, 0, 0, 0, 0.962184, 0.272399, 0, -0.272399, 0.962184, 0.0445539, -0.278588, 0)
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="root/chestBase/shoulder_L/elbow_L"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.134615, 0)
@@ -103,10 +103,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0445539, -0.134615, 0)
 mesh = SubResource("BoxMesh_ga2os")
 
 [node name="shoulder_R" type="Node3D" parent="root/chestBase"]
-transform = Transform3D(0.997189, 0.0749297, 0, -0.0727882, 0.968689, 0.237368, 0.017786, -0.236701, 0.971419, -0.122255, 0.1356, 0)
+transform = Transform3D(0.997189, 0.0749297, 0, -0.0746881, 0.993973, 0.0802475, 0.00601292, -0.0800219, 0.996774, -0.122255, 0.14539, 0)
 
 [node name="elbow_R" type="Node3D" parent="root/chestBase/shoulder_R"]
-transform = Transform3D(1, 0, 0, 0, 0.838284, 0.545234, 0, -0.545234, 0.838284, -0.038914, -0.278588, 0)
+transform = Transform3D(1, 0, 0, 0, 0.868655, 0.495418, 0, -0.495418, 0.868655, -0.038914, -0.278588, 0)
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="root/chestBase/shoulder_R/elbow_R"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.134615, 0)

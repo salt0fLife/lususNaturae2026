@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://cecjuft5v2xk7"]
+[gd_scene load_steps=25 format=3 uid="uid://cecjuft5v2xk7"]
 
 [ext_resource type="Script" path="res://scripts/player_default_fp.gd" id="1_7ya0o"]
 [ext_resource type="PackedScene" uid="uid://c4woxbpboh1ky" path="res://campaign/player/components/senses_camera.tscn" id="2_6cl0j"]
@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bdka3ph2llevq" path="res://assets/items/blood_weapons/blood_sword.tscn" id="5_d407d"]
 [ext_resource type="Script" path="res://scripts/weapon_handler_default_fp.gd" id="5_uuouf"]
 [ext_resource type="PackedScene" uid="uid://co55ejp62qjtu" path="res://campaign/player/graphics/wip/fp_hands_wip.glb" id="7_85ljw"]
+[ext_resource type="PackedScene" uid="uid://d3x7sae8a6xqs" path="res://assets/characters/kavaj_bt_01.tscn" id="8_gy74p"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xh3tx"]
 size = Vector3(1, 0.728945, 1)
@@ -411,6 +412,7 @@ height = 1.5
 [node name="player_default_fp" type="CharacterBody3D" groups=["player"]]
 collision_layer = 38
 script = ExtResource("1_7ya0o")
+desire_speed = 4.25
 
 [node name="graphics" type="Node3D" parent="."]
 script = ExtResource("2_jiihw")
@@ -435,8 +437,6 @@ collision_mask = 32
 [node name="CollisionShape3D" type="CollisionShape3D" parent="graphics/camera_handler/weapon_handler/attack_area"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.39946, 0)
 shape = SubResource("BoxShape3D_xh3tx")
-
-[node name="Camera3D" type="Camera3D" parent="graphics/camera_handler"]
 
 [node name="inEngineHands" type="Node3D" parent="graphics/camera_handler"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.33, 0)
@@ -500,6 +500,12 @@ libraries = {
 libraries = {
 "": SubResource("AnimationLibrary_53sj3")
 }
+
+[node name="third_person" type="Node3D" parent="graphics"]
+visible = false
+
+[node name="character_bt_01" parent="graphics/third_person" instance=ExtResource("8_gy74p")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
 
 [node name="physics_collision" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
