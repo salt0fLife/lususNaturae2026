@@ -35,9 +35,9 @@ void vertex() {
 	UV=UV*uv1_scale.xy+uv1_offset.xy;
 	float height_falloff = clamp(VERTEX.y,0.0,1.0);
 	vec3 global_ver = (VERTEX + NODE_POSITION_WORLD);
-	VERTEX.x += sin(TIME*SunshineClouds_WindSpeed*100.0*wind_speed_effect+(global_ver.y+global_ver.z))*0.01*wind_strength*height_falloff;
-	VERTEX.y += sin(TIME*SunshineClouds_WindSpeed*100.0*wind_speed_effect*0.77+(global_ver.x+global_ver.z))*0.01*wind_strength*height_falloff;
-	VERTEX.z += sin(TIME*SunshineClouds_WindSpeed*100.0*wind_speed_effect+(global_ver.y+global_ver.x))*0.01*wind_strength*height_falloff;
+	VERTEX.x += sin(TIME*0.5*wind_speed_effect+(global_ver.y+global_ver.z))*0.01*wind_strength*height_falloff;
+	VERTEX.y += sin(TIME*0.5*wind_speed_effect*0.77+(global_ver.x+global_ver.z))*0.01*wind_strength*height_falloff;
+	VERTEX.z += sin(TIME*0.5*wind_speed_effect+(global_ver.y+global_ver.x))*0.01*wind_strength*height_falloff;
 	//VVV vertex jitter
 	//float v_mult = vertex_snap_scale;
 	//VERTEX = round((VERTEX + NODE_POSITION_VIEW)*v_mult)/(v_mult) - NODE_POSITION_VIEW;

@@ -248,3 +248,7 @@ var last_day_color_influence = 0.0
 func set_day_color_influence(val : float) -> void:
 	last_day_color_influence = val
 	RenderingServer.global_shader_parameter_set("day_color_influence", val)
+
+func cloud_set(key,val) -> void:
+	
+	pass

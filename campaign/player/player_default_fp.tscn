@@ -506,6 +506,7 @@ visible = false
 
 [node name="character_bt_01" parent="graphics/third_person" instance=ExtResource("8_gy74p")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
+speed = null
 
 [node name="physics_collision" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
@@ -514,5 +515,9 @@ shape = SubResource("CapsuleShape3D_87wy1")
 [node name="stepDownCheckRaycast" type="RayCast3D" parent="."]
 
 [node name="stairsAheadRaycast" type="RayCast3D" parent="."]
+
+[node name="floor_check" type="RayCast3D" parent="."]
+
+[node name="step_sounds" type="AudioStreamPlayer3D" parent="."]
 
 [editable path="graphics/camera_handler/hands/fp_hands_wip"]

@@ -126,6 +126,8 @@ func update_player_stat_display() -> void:
 				else:
 					l.text += " unspeakable"
 			stat_label_handler.add_child(l)
+	
+	character.update_equipment_graphics(PlayerInformation.get_equipment())
 
 @onready var inventory_panel = $inventory
 @onready var hotbar_panel = $hotbar
@@ -143,6 +145,7 @@ func set_inventory_open(val : bool) -> void:
 		Global.in_game_mouse = false
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
+@onready var character = $inventory/preview/SubViewportContainer/SubViewport/character_bt_01
 func _process(delta):
 	sel_item_info.visible = selected_item
 	if selected_item:
@@ -155,6 +158,14 @@ func _process(delta):
 			t.tween_property(hotbar_panel,"position",Vector2(0.0,80.0),0.5)
 			hotbar_downtimer = 0.0
 			pass
+	
+	if is_open:
+		var mouse_pos = get_viewport().get_mouse_position()
+		var res = get_viewport().size
+		var p = mouse_pos/Vector2(float(res.x),float(res.y)) + Vector2(-0.15,0.31)
+		#print(str(mouse_pos) + " : " + str(res) + " : " + str(p))
+		character.look_dir = (p*2.0 - Vector2.ONE)*0.3
+		#character.look_dir
 	
 	var hbsip = remap(float(PlayerInformation.held_item_index),0.0,4.0,-68.0,68.0)
 	hb_sel_indicator.position = lerp(hb_sel_indicator.position,Vector2(hbsip,0.0),delta*16.0)

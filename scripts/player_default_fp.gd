@@ -386,14 +386,15 @@ func jogging_state(delta):
 			
 			if sprinting:
 				play_anim(get_movement_anim("sprinting"))
-				set_third_person_anim("run_empty",look_dir)
+				set_third_person_anim("jog_empty",look_dir)
 			elif crouching:
 				play_anim(get_movement_anim("idle"))
 			elif walking:
-				play_anim(get_movement_anim("walk"))
+				play_anim(get_movement_anim("idle"))
 			else:
+				graphics.walking(delta,velocity)
 				set_third_person_anim("walk_empty",look_dir)
-				play_anim(get_movement_anim("jog"))
+				play_anim(get_movement_anim("idle"))
 		else:
 			velocity = update_velocity_air(delta, desired_speed, la["air_acceleration"],direction)
 	else:
@@ -440,6 +441,7 @@ func falling_state(delta):
 	var input_dir = Input.get_vector("left", "right", "up", "down")
 	var direction = (graphics.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	play_anim(get_movement_anim("falling"))
+	set_third_person_anim("falling_empty")
 	if direction:
 		velocity = update_velocity_air(delta, la["jogging_speed"], la["air_acceleration"],direction)
 	end_physics_process(delta)
@@ -761,6 +763,7 @@ func update_attributes() -> void:
 	if char == null:
 		if thirdPerson.get_child_count(false) > 0:
 			char = thirdPerson.get_child(0)
+			char.update_equipment_graphics(PlayerInformation.get_equipment())
 	else:
 		char.update_equipment_graphics(PlayerInformation.get_equipment())
 

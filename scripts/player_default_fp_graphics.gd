@@ -8,9 +8,6 @@ var camera_handler_desired_offset = Vector3(0.0,1.33,0.0)
 @export var camera_return_strength = 1.0
 @export var camera_return_damp = 2.0
 
-func step_sound(groups:Array,indx:int) -> void:
-	return
-
 func get_floor_groups() -> Array:
 	return []
 
@@ -82,4 +79,43 @@ func _process(delta):
 func speed_appeal(delta:float) -> void:
 	
 	
+	pass
+
+@onready var floor_check = $"../floor_check"
+@onready var audio_player = $"../step_sounds"
+func step_sound(groups = [], level:int = 0) -> void:
+	for g in groups:
+		if Global.surface_lookup.has(g):
+			var info = Global.surface_lookup[g]
+			var sound = Global.surface_step_sounds[info[Global.STEP_SOUNDS]][0].pick_random()
+			audio_player.stream = load(sound)
+			audio_player.play()
+			return
+	#did not find so use default
+	var sound = Global.surface_step_sounds[Global.surface_lookup["default"][Global.STEP_SOUNDS]][0].pick_random()
+	audio_player.stream = load(sound)
+	audio_player.play()
+	pass
+
+var val = 0.0
+var step = 0.0
+@export var walking_speed_mult = 1.0
+func walking(delta, velocity) -> void:
+	var walking_speed = Vector2(velocity.x,velocity.z).length()/4.0
+	
+	val += delta * 1.0 * walking_speed_mult *walking_speed
+	var strength = 0.25
+	if val > 1.0:
+		val -= 1.0
+		step = 0.5
+	if val*2.0 > step:
+		step += 1.0
+		if floor_check.is_colliding():
+			var hit = floor_check.get_collider()
+			var groups = hit.get_groups()
+			step_sound(groups)
+	#camera.position.x = lerp(camera.position.x, sin(val*PI), delta*8.0)
+	hands.position.x += delta * sin(val*PI*2.0) * strength
+	hands.position.y += delta * sin((val*PI*4.0)+PI*0.5) * strength
+	camera.rotation.y -= delta * sin(val*PI*2.0) * strength * PI*0.01
 	pass

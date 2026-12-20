@@ -16,3 +16,12 @@ class_name item
 #interactions info
 #key = item_key_that_triggers_this_interaction : [inter_id : int, inter_data : Array]
 
+func get_tex_path() -> String:
+	if texture_path == "":
+		return "res://assets/textures/material/DebuggTexture.png"
+	return texture_path
+
+func get_model_path() -> String:
+	if model_path == "":
+		return "res://assets/debug/debug_object.tscn"
+	return model_path

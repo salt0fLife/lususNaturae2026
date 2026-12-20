@@ -1,10 +1,11 @@
-[gd_scene load_steps=10 format=3 uid="uid://btqhlme3tqi1f"]
+[gd_scene load_steps=19 format=3 uid="uid://btqhlme3tqi1f"]
 
 [ext_resource type="Script" path="res://campaign/levels/dynamic_environment.gd" id="1_bt8x0"]
 [ext_resource type="Texture2D" uid="uid://b5gnyaki517i8" path="res://assets/textures/sky/stars/shooting_star_1.png" id="2_wplnj"]
-[ext_resource type="PackedScene" uid="uid://byjn5yc1m1okl" path="res://addons/SunshineVolumetricClouds/CloudsPrefab.tscn" id="3_uwqub"]
 [ext_resource type="Script" path="res://scripts/spinning_sun.gd" id="4_nlc57"]
 [ext_resource type="PackedScene" uid="uid://rggfr8yhq4vg" path="res://assets/effects/fancy_lens_flare.tscn" id="5_ayvvx"]
+[ext_resource type="Shader" path="res://assets/shaders/fluffy_clouds.gdshader" id="5_rr0yh"]
+[ext_resource type="Script" path="res://scripts/follow_camera.gd" id="6_semdv"]
 
 [sub_resource type="Shader" id="Shader_j07ik"]
 code = "//
@@ -290,6 +291,55 @@ ssao_light_affect = 0.5
 ssao_ao_channel_affect = 1.0
 glow_enabled = true
 glow_blend_mode = 0
+fog_enabled = true
+fog_light_color = Color(0.133333, 0.180392, 0.176471, 1)
+fog_sun_scatter = 0.1
+fog_density = 0.004
+fog_sky_affect = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y8xs6"]
+render_priority = 0
+shader = ExtResource("5_rr0yh")
+shader_parameter/base_color = Color(1, 1, 1, 1)
+shader_parameter/shadow_color = null
+shader_parameter/cuttoff_value = 1.0
+shader_parameter/fade_start = 0.0
+shader_parameter/fade_end = 300.0
+shader_parameter/clouds_plane_start = 5.615
+shader_parameter/clouds_plane_end = 20.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_2rlwo"]
+material = SubResource("ShaderMaterial_y8xs6")
+flip_faces = true
+size = Vector3(10, 10, 10)
+
+[sub_resource type="SphereMesh" id="SphereMesh_h6ww4"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_csyfe"]
+emission_shape_offset = Vector3(0, 7, 0)
+emission_shape = 3
+emission_box_extents = Vector3(10, 1, 10)
+direction = Vector3(0, -1, 0)
+spread = 1.55
+initial_velocity_min = 30.0
+initial_velocity_max = 45.0
+collision_mode = 2
+sub_emitter_mode = 3
+sub_emitter_amount_at_collision = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s70af"]
+backlight_enabled = true
+backlight = Color(1, 1, 1, 1)
+billboard_mode = 2
+
+[sub_resource type="QuadMesh" id="QuadMesh_opa78"]
+material = SubResource("StandardMaterial3D_s70af")
+size = Vector2(0.015, 0.58)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8n3i7"]
+gravity = Vector3(0, 0, 0)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_x8tb7"]
 
 [node name="dynamic_environment" type="Node3D"]
 script = ExtResource("1_bt8x0")
@@ -297,25 +347,6 @@ set_preset = "night"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_fknbc")
-
-[node name="CloudsSystem" parent="." instance=ExtResource("3_uwqub")]
-updateConstantly = true
-windSpeed = 0.005
-cloudsCutoff = -0.045
-cloudsFloor = -1000.0
-cloudsCeiling = 1000.0
-detailNoiseScale = 4.476
-detailNoisePower = 0.753
-largeScaleNoiseScale = 0.416
-sunColorDefault = Color(0.0655133, 0.0695118, 0.0784929, 1)
-overrideAmbientLight = true
-ambientColorDefault = Color(0, 0.00392157, 0.00392157, 1)
-useFogDefault = false
-fogColorDefault = Color(0.518, 0.553, 0.608, 1)
-sunColorMult = Color(0.0784314, 0.0784314, 0.0862745, 1)
-cloudShadowStrength = 0.0
-shape_speed_multiplier = 0.0
-shape_starting_offset = Vector3(0.105, 0, 0)
 
 [node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." groups=["light"]]
 transform = Transform3D(-0.368951, -0.860836, -0.35048, 0.311367, -0.46977, 0.826055, -0.875743, 0.195646, 0.441358, 0, 0, 0)
@@ -327,3 +358,29 @@ script = ExtResource("4_nlc57")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 400)
 attunation_mult = 0.05
 use_position_as_offset = true
+
+[node name="weather_effects" type="Node3D" parent="."]
+
+[node name="clouds" type="MeshInstance3D" parent="."]
+visible = false
+mesh = SubResource("BoxMesh_2rlwo")
+script = ExtResource("6_semdv")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.1387, 0, -2.03792)
+mesh = SubResource("SphereMesh_h6ww4")
+
+[node name="rain" type="Node3D" parent="."]
+script = ExtResource("6_semdv")
+
+[node name="GPUParticlesCollisionHeightField3D" type="GPUParticlesCollisionHeightField3D" parent="rain"]
+size = Vector3(15, 7, 15)
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="rain"]
+sub_emitter = NodePath("../GPUParticles3D2")
+process_material = SubResource("ParticleProcessMaterial_csyfe")
+draw_pass_1 = SubResource("QuadMesh_opa78")
+
+[node name="GPUParticles3D2" type="GPUParticles3D" parent="rain"]
+process_material = SubResource("ParticleProcessMaterial_8n3i7")
+draw_pass_1 = SubResource("PlaneMesh_x8tb7")
